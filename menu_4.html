@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>4.º grado | Menú de PDA</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+  --card:rgba(255,255,255,.15);
+  --ink:#ffffff;
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+}
+body{margin:0;font-family:Arial, sans-serif;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--ink);min-height:100vh}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{
+  width:min(820px, 96vw);
+  background:var(--card);
+  backdrop-filter:blur(6px);
+  border-radius:22px;
+  box-shadow:0 10px 26px rgba(0,0,0,.42);
+  padding:18px;
+  border:1px solid rgba(255,255,255,.12);
+  text-align:center;
+}
+h1{margin:4px 0 6px 0;font-size:1.8rem}
+p{margin:0 auto 12px auto;max-width:720px;line-height:1.35;opacity:.98}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.btn{
+  background:var(--btn);
+  color:#1b5e20;
+  border:none;
+  padding:14px 16px;
+  border-radius:999px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.btn:hover{background:var(--btn2)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* Marca de agua y firma */
+.brand-left{position:fixed;left:14px;bottom:14px;z-index:5;pointer-events:none}
+.brand-left img{width:95px;height:auto;border-radius:10px;opacity:.35}
+.brand-right{position:fixed;right:14px;bottom:14px;z-index:6;text-align:right;pointer-events:none}
+.brand-right img{width:180px;height:auto;display:block;margin-left:auto}
+.brand-right .auth{margin-top:4px;font-size:.92rem}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card" aria-label="Menú de actividades 4.º grado">
+      <h1>4.º grado · Actividades</h1>
+      <p>Selecciona una actividad de 4.º grado.</p>
+
+      <div class="grid">
+        <button class="btn" onclick="location.href='4.1.html'">PDA 4.1 · Desastres en la historia</button>
+        <button class="btn" onclick="location.href='4.2.html'">PDA 4.2 · Mapas y causas</button>
+        <button class="btn" onclick="location.href='4.3.html'">PDA 4.3 · Protocolos y solidaridad</button>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-ghost" onclick="location.href='index.html'">Volver a la portada</button>
+        <button class="btn btn-ghost" onclick="location.href='menu_3.html'">Ir a 3.º grado</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="brand-left"><img src="imagenes/escudo.jpg" alt="Escudo institucional" /></div>
+  <div class="brand-right">
+    <img src="imagenes/firma.png" alt="Firma" />
+    <div class="auth">Autor: El Ruso</div>
+  </div>
+</body>
+</html>

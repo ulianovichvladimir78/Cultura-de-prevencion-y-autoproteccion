@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cultura de prevención y autoprotección | ODA</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+  --card:rgba(255,255,255,.15);
+  --panel:rgba(0,0,0,.20);
+  --ink:#ffffff;
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --line:rgba(255,255,255,.16);
+}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  color:var(--ink);
+  min-height:100vh;
+}
+.wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.card{
+  width:min(1100px, 96vw);
+  background:var(--card);
+  backdrop-filter:blur(6px);
+  border-radius:22px;
+  box-shadow:0 10px 26px rgba(0,0,0,.42);
+  padding:18px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.head{
+  text-align:center;
+  padding:10px 10px 6px 10px;
+}
+.head .cf{font-style:italic;opacity:.95;margin:0 0 6px 0}
+.head h1{margin:0;font-size:2rem;letter-spacing:.2px}
+.head .content{
+  margin:10px auto 0 auto;
+  max-width:980px;
+  line-height:1.35;
+  opacity:.98;
+  font-size:1rem;
+}
+.columns{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+@media(max-width:900px){.columns{grid-template-columns:1fr}}
+.col{
+  background:rgba(0,0,0,.20);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  padding:14px;
+  min-height:320px;
+}
+.col h2{
+  margin:0 0 10px 0;
+  text-align:center;
+  font-size:1.25rem;
+}
+.col ul{
+  margin:0;
+  padding-left:18px;
+  line-height:1.35;
+}
+.col li{margin:10px 0}
+.btnrow{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:6px 0 2px 0;
+}
+.btn{
+  background:var(--btn);
+  color:#1b5e20;
+  border:none;
+  padding:12px 18px;
+  border-radius:999px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+  min-width:220px;
+}
+.btn:hover{background:var(--btn2)}
+/* Marca de agua y firma */
+.brand-left{
+  position:fixed;left:14px;bottom:14px;
+  z-index:5;pointer-events:none;
+}
+.brand-left img{width:95px;height:auto;border-radius:10px;opacity:.35}
+.brand-right{
+  position:fixed;right:14px;bottom:14px;
+  z-index:6;text-align:right;pointer-events:none;
+}
+.brand-right img{width:180px;height:auto;display:block;margin-left:auto}
+.brand-right .auth{margin-top:4px;font-size:.92rem}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card" role="main" aria-label="Portada ODA">
+      <div class="head">
+        <p class="cf">Campo formativo: Ética, Naturaleza y Sociedades</p>
+        <h1>Cultura de prevención y autoprotección</h1>
+        <p class="content">
+          <b>Contenido:</b> Acciones de prevención ante peligros o amenazas de fenómenos naturales y acciones humanas y la importancia de actuar y participar en la escuela, barrio, pueblo, comunidad, entidad y país; promover la cultura de prevención, autoprotección, empatía y solidaridad con las personas afectadas y el entorno socioambiental.
+        </p>
+      </div>
+
+      <div class="columns">
+        <article class="col" aria-label="PDA de 3.º grado">
+          <h2>3.º grado</h2>
+          <ul>
+            <li>Indaga en fuentes orales, bibliográficas, hemerográficas, y en medios digitales, desastres ocurridos en la localidad o en la entidad, localiza en mapas los lugares en los que ocurrieron los desastres y los relaciona con los fenómenos naturales, muestra empatía y solidaridad con las personas afectadas.</li>
+            <li>Participa en acciones individuales y colectivas, en la escuela, barrio, pueblo, comunidad y entidad como parte de una cultura de prevención y autoprotección.</li>
+            <li>Comprende la necesidad de participar en acciones individuales y colectivas, encaminadas a la prevención de riesgos, al autocuidado y cuidado de la familia, y otras personas en la casa, la escuela y la comunidad, como la implementación de una mochila de emergencia, considerando también a las mascotas y un plan de acción familiar.</li>
+            <li>Identifica zonas de seguridad o albergues ante peligros o amenazas en la localidad donde vive, asociados a fenómenos naturales; elabora croquis y mapas para localizarlos y describe rutas para llegar a ellos.</li>
+          </ul>
+        </article>
+
+        <article class="col" aria-label="PDA de 4.º grado">
+          <h2>4.º grado</h2>
+          <ul>
+            <li>Indaga desastres asociados a fenómenos naturales y/o generados por acciones humanas ocurridos en la entidad y el país, a lo largo de la historia; utiliza entrevistas generacionales como recursos para obtener los testimonios.</li>
+            <li>Elabora mapas para localizar los lugares en los que ocurrieron los desastres y los relaciona con los fenómenos naturales o con acciones humanas. Identifica qué desastres han ocurrido en algunas entidades que no se presentan en otras y argumenta acerca de las causas.</li>
+            <li>Indaga sobre planes y protocolos de emergencia (sismos, terremotos, huracanes, inundaciones, tsunamis, entre otros); participa en acciones colectivas encaminadas a una cultura de prevención y autoprotección y muestra empatía por las personas afectadas por un desastre para proponer acciones de ayuda solidaria.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="btnrow" aria-label="Entradas por grado">
+        <button class="btn" onclick="location.href='menu_3.html'">Actividades de 3.º grado</button>
+        <button class="btn" onclick="location.href='menu_4.html'">Actividades de 4.º grado</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="brand-left"><img src="imagenes/escudo.jpg" alt="Escudo institucional" /></div>
+  <div class="brand-right">
+    <img src="imagenes/firma.png" alt="Firma" />
+    <div class="auth">Autor: El Ruso</div>
+  </div>
+</body>
+</html>

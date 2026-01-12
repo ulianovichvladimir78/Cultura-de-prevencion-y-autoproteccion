@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prevención de desastres | ODA 4.2</title>
+
+  <style>
+    :root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+
+  --card:rgba(255,255,255,.15);
+  --panel:rgba(0,0,0,.20);
+  --panel2:rgba(0,0,0,.18);
+
+  --ink:#ffffff;
+  --muted:rgba(255,255,255,.95);
+
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --btnInk:#1b5e20;
+
+  --ok:rgba(76,175,80,.35);
+  --bad:rgba(244,67,54,.30);
+  --warn:rgba(255,193,7,.28);
+  --line:rgba(255,255,255,.16);
+
+  /* Compatibilidad con plantillas previas */
+  --bgA:var(--g1);
+  --bgB:var(--g2);
+  --bgC:var(--g2);
+
+  --cardRadius:18px;
+  --shadow: 0 10px 30px rgba(0,0,0,.28);
+  --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
+}
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--ink);
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* Marca institucional */
+    .watermark{
+      position:fixed;
+      left:18px;
+      bottom:14px;
+      width:95px;
+      opacity:.35;
+      pointer-events:none;
+      z-index:1;
+    }
+    .signature{
+      position:fixed;
+      right:16px;
+      bottom:14px;
+      width:100px;
+      opacity:1;
+      pointer-events:none;
+      z-index:1;
+    }
+    .credit{
+      position:fixed;
+      right:16px;
+      bottom:120px;
+      font-size:12px;
+      opacity:.9;
+      z-index:1;
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      padding:18px 16px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .titleBlock{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:14px 14px 12px;
+      min-width:min(680px, 100%);
+    }
+
+    .h1{
+      margin:0 0 6px;
+      font-size:20px;
+      letter-spacing:.2px;
+      font-weight:900;
+    }
+    .meta{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.38;
+    }
+    .meta b{color:var(--ink)}
+    .meta .pill{
+      display:inline-block;
+      margin-top:7px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:12px;
+    }
+
+    .hud{
+      display:flex;
+      gap:10px;
+      align-items:stretch;
+      flex-wrap:wrap;
+      min-width:min(380px, 100%);
+      justify-content:flex-end;
+    }
+
+    .hudCard{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:12px 12px 10px;
+      min-width:180px;
+    }
+    .hudLabel{font-size:12px; color:var(--muted); margin:0}
+    .hudValue{font-size:18px; font-weight:900; margin:4px 0 0}
+
+    .progress{
+      height:10px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, rgba(242,207,99,.95), rgba(74,222,128,.95));
+      transition:width .35s ease;
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      margin:12px auto 140px;
+      padding:0 16px;
+    }
+
+    .panel{
+      background:rgba(7,33,24,.74);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .menu{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      padding:16px;
+    }
+    @media (max-width:900px){ .menu{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+    @media (max-width:520px){ .menu{grid-template-columns:1fr;} }
+
+    .menuBtn{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--ink);
+      cursor:pointer;
+      transition:transform .08s ease, background .15s ease;
+      text-align:left;
+    }
+    .menuBtn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10)}
+    .menuBtn:active{transform:translateY(0px)}
+    .menuBtn small{display:block; color:var(--muted); margin-top:3px; font-size:12px}
+    .badge{
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.10);
+      white-space:nowrap;
+    }
+    .badge.ok{background:rgba(74,222,128,.18); border-color:rgba(74,222,128,.28)}
+    .badge.todo{background:rgba(242,207,99,.16); border-color:rgba(242,207,99,.26)}
+
+    .view{
+      display:none;
+      padding:16px;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+    .view.active{display:block}
+
+    .card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-bottom:12px;
+    }
+    .card h2{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); line-height:1.4}
+
+    .q{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+    }
+    .q h3{margin:0 0 8px; font-size:14px; letter-spacing:.2px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start}
+
+    input[type="text"], input[type="number"], textarea, select{
+      width:100%;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--ink);
+      padding:10px 10px;
+      border-radius:12px;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:90px; resize:vertical}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th, td{
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      vertical-align:top;
+      color:var(--ink);
+    }
+    th{background:rgba(255,255,255,.06); text-align:left}
+    tr:last-child td{border-bottom:none}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      margin-top:12px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      background:var(--btn);
+      color:var(--btnInk);
+      box-shadow:0 12px 25px rgba(0,0,0,.22);
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.10);
+      color:var(--ink);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .btn.danger{
+      background:rgba(251,113,133,.92);
+      color:#0b0b0b;
+    }
+    .btn:disabled{opacity:.55; cursor:not-allowed}
+
+    .feedback{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      display:none;
+    }
+    .feedback.show{display:block}
+    .feedback.ok{border-color:rgba(74,222,128,.35); background:rgba(74,222,128,.10)}
+    .feedback.bad{border-color:rgba(251,113,133,.35); background:rgba(251,113,133,.10)}
+    .feedback .kpi{font-weight:900}
+
+    .hint{
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.35;
+      margin-top:6px;
+    }
+
+    /* Overlay final */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.68);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      padding:20px;
+    }
+    .overlay.show{display:flex}
+    .overlayCard{
+      max-width:720px;
+      width:100%;
+      background:rgba(7,33,24,.95);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      text-align:center;
+    }
+    .overlayCard h2{margin:0 0 6px}
+    .overlayCard p{margin:0; color:var(--muted)}
+    .overlayCard .actions{justify-content:center}
+
+    /* Reporte imprimible */
+    #printArea{display:none; color:#111}
+    @media print{
+      body{background:#fff}
+      header, main, .overlay, .watermark, .signature, .credit{display:none !important}
+      #printArea{display:block}
+      .printPage{
+        padding:18mm 16mm;
+        font-family: Arial, sans-serif;
+        font-size:12pt;
+      }
+      .printHeader{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        border-bottom:1px solid #ddd;
+        padding-bottom:8px;
+        margin-bottom:10px;
+      }
+      .printHeader img{height:42px}
+      .printTitle{font-size:14pt; font-weight:900; margin:0}
+      .printMeta{margin:6px 0 0; font-size:10.5pt}
+      .printBlock{
+        margin-top:10px;
+        border:1px solid #ddd;
+        padding:10px;
+        border-radius:10px;
+      }
+      .printBlock h3{margin:0 0 6px; font-size:11.5pt}
+      .printQ{margin:0 0 8px}
+      .printQ b{display:block}
+      .sigRow{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        margin-top:16px;
+      }
+      .sigLine{
+        width:48%;
+        border-top:1px solid #333;
+        padding-top:6px;
+        text-align:center;
+        font-size:10.5pt;
+      }
+      hr{border:none;border-top:1px solid #eee;margin:10px 0}
+      table{border:1px solid #ddd}
+      th,td{border-bottom:1px solid #eee;color:#111}
+      th{background:#f5f5f5}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ajusta rutas si lo necesitas -->
+  <img class="watermark" id="wm" alt="Escudo" />
+  <img class="signature" id="sig" alt="Firma" />
+  <div class="credit" id="credit">Autor: El Ruso</div>
+
+  <header>
+    <div class="topbar">
+      <div class="titleBlock">
+        <div class="h1">Prevención de desastres | ODA</div>
+        <p class="meta">
+          <b>PDA 4.2:</b> Elabora mapas para localizar los lugares en los que ocurrieron los desastres y los relaciona con los fenómenos naturales o con acciones humanas. Identifica qué desastres han ocurrido en algunas entidades que no se presentan en otras y argumenta acerca de las causas.
+          <br/>
+          <span class="pill">Cuarto grado • Mapas + comparación + argumentación • Evidencias imprimibles</span>
+        </p>
+      </div>
+
+      <div class="hud">
+        <div class="hudCard">
+          <p class="hudLabel">Tiempo</p>
+          <div class="hudValue" id="timeLbl">00:00</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <p class="hudLabel" style="margin-top:8px">Avance</p>
+          <div class="hudValue"><span id="scorePct">0</span>%</div>
+        </div>
+
+        <div class="hudCard">
+          <p class="hudLabel">Estudiante</p>
+          <div class="hudValue" style="font-size:14px; font-weight:900; line-height:1.2" id="studentNameLbl">Sin nombre</div>
+          <p class="hudLabel" style="margin-top:8px">Grupo</p>
+          <div class="hudValue" style="font-size:14px" id="studentGroupLbl">—</div>
+          <div class="actions" style="justify-content:flex-start; margin-top:10px">
+            <button class="btn secondary" id="btnSetStudent" type="button">Datos</button>
+            <button class="btn danger" id="btnResetAll" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="menu" id="menu"></div>
+      <div class="view" id="view"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="overlayCard">
+      <h2>¡Completaste la ODA!</h2>
+      <p>Tu reporte está listo para imprimir con mapas (registro), comparación y argumentos.</p>
+      <div class="actions">
+        <button class="btn" id="btnPrint" type="button">Imprimir resultados</button>
+        <button class="btn secondary" id="btnCloseOverlay" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reporte imprimible -->
+  <div id="printArea">
+    <div class="printPage">
+      <div class="printHeader">
+        <img id="printLogoLeft" alt="Escudo" />
+        <div style="flex:1">
+          <p class="printTitle">Reporte de evidencias – Prevención de desastres (PDA 4.2)</p>
+          <p class="printMeta" id="printMeta"></p>
+        </div>
+        <img id="printLogoRight" alt="Firma" />
+      </div>
+
+      <div class="printBlock">
+        <h3>Resultados</h3>
+        <div id="printResults"></div>
+      </div>
+
+      <div class="printBlock">
+        <h3>Evidencias por actividad</h3>
+        <div id="printAnswers"></div>
+      </div>
+
+      <div class="sigRow">
+        <div class="sigLine">Firma del estudiante</div>
+        <div class="sigLine">Firma del docente</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   ASSETS
+========================= */
+const ASSETS = {
+  watermarkSrc: "imagenes/escudo.jpg",
+  signatureSrc: "imagenes/firma.png",
+  creditText: "Autor: El Ruso"
+};
+
+/* =========================
+   DATA (6 actividades – PDA 4.2)
+========================= */
+const DATA = {
+  activities: [
+    {
+      id:"a1",
+      title:"1) Mapa base: ubico y etiqueto",
+      desc:"Localiza tu entidad y marca 3–5 entidades más.",
+      type:"mapbase"
+    },
+    {
+      id:"a2",
+      title:"2) Localizo desastres (registro por entidad)",
+      desc:"Registra eventos: Entidad–Lugar–Evento–Año aprox.–Tipo.",
+      type:"events"
+    },
+    {
+      id:"a3",
+      title:"3) Relaciono: natural, humano o combinación",
+      desc:"Clasifica y justifica cada evento registrado.",
+      type:"classifyJust"
+    },
+    {
+      id:"a4",
+      title:"4) Comparo entidades: aquí sí, allá no",
+      desc:"Identifica desastres que ocurren en una entidad y no en otra; explica diferencias.",
+      type:"compare"
+    },
+    {
+      id:"a5",
+      title:"5) Argumento causas",
+      desc:"Construye argumentos: causa → efecto → evidencia → conclusión.",
+      type:"argue"
+    },
+    {
+      id:"a6",
+      title:"6) Producto final: mapa explicativo + conclusiones",
+      desc:"Elabora leyenda, conclusiones y acciones de prevención/mitigación.",
+      type:"final"
+    }
+  ],
+  /* Catálogo editable de entidades sugeridas (puedes cambiar) */
+  entities: [
+    "Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua","Coahuila","Colima",
+    "Durango","Guanajuato","Guerrero","Hidalgo","Jalisco","Estado de México","Michoacán","Morelos","Nayarit",
+    "Nuevo León","Oaxaca","Puebla","Querétaro","Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco",
+    "Tamaulipas","Tlaxcala","Veracruz","Yucatán","Zacatecas","Ciudad de México"
+  ],
+  /* Tipos */
+  hazardTypes: ["Fenómeno natural","Acción humana","Combinación"],
+  /* Leyenda sugerida (símbolos texto) */
+  legend: [
+    {sym:"●", label:"Fenómeno natural"},
+    {sym:"■", label:"Acción humana"},
+    {sym:"▲", label:"Combinación"}
+  ]
+};
+
+const STORE_KEY = "ODA_PDA42_MAPAS_VERDE_V1";
+
+/* =========================
+   STATE
+========================= */
+let state = loadState() || {
+  startedAt: null,
+  elapsedSec: 0,
+  timerRunning: false,
+  student: { name:"", group:"" },
+  progress: {}  // activityId -> { done:boolean, score:number, answers:{}, evidence:{} }
+};
+
+/* =========================
+   INIT
+========================= */
+initBrand();
+renderMenu();
+updateHUD();
+startTimerIfNeeded();
+
+document.getElementById("btnSetStudent").addEventListener("click", setStudent);
+document.getElementById("btnResetAll").addEventListener("click", resetAll);
+document.getElementById("btnCloseOverlay").addEventListener("click", hideOverlay);
+document.getElementById("btnPrint").addEventListener("click", printReport);
+
+/* =========================
+   BRAND
+========================= */
+function initBrand(){
+  document.getElementById("wm").src = ASSETS.watermarkSrc;
+  document.getElementById("sig").src = ASSETS.signatureSrc;
+  document.getElementById("credit").textContent = ASSETS.creditText;
+  document.getElementById("printLogoLeft").src = ASSETS.watermarkSrc;
+  document.getElementById("printLogoRight").src = ASSETS.signatureSrc;
+}
+
+/* =========================
+   MENU
+========================= */
+function renderMenu(){
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  DATA.activities.forEach((a) => {
+    const p = state.progress[a.id] || {};
+    const done = !!p.done;
+
+    const btn = document.createElement("button");
+    btn.type="button";
+    btn.className="menuBtn";
+    btn.innerHTML = `
+      <div style="font-weight:900">
+        ${escapeHtml(a.title)}
+        <small>${escapeHtml(a.desc)}</small>
+      </div>
+      <div><span class="badge ${done ? "ok":"todo"}">${done ? "Completada":"Pendiente"}</span></div>
+    `;
+    btn.addEventListener("click", () => openActivity(a.id));
+    menu.appendChild(btn);
+  });
+
+  const rep = document.createElement("button");
+  rep.type="button";
+  rep.className="menuBtn";
+  rep.innerHTML = `<div style="font-weight:900">Reporte final<small>Imprime evidencias</small></div><div><span class="badge">Imprimir</span></div>`;
+  rep.addEventListener("click", printReport);
+  menu.appendChild(rep);
+}
+
+function openActivity(id){
+  const a = DATA.activities.find(x => x.id === id);
+  if(!a) return;
+
+  const view = document.getElementById("view");
+  view.classList.add("active");
+  view.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className="card";
+  head.innerHTML = `<h2>${escapeHtml(a.title)}</h2><p>${escapeHtml(a.desc)}</p>`;
+  view.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className="card";
+
+  if(a.type==="mapbase") body.appendChild(renderMapBase(a));
+  if(a.type==="events") body.appendChild(renderEvents(a));
+  if(a.type==="classifyJust") body.appendChild(renderClassifyJust(a));
+  if(a.type==="compare") body.appendChild(renderCompare(a));
+  if(a.type==="argue") body.appendChild(renderArgue(a));
+  if(a.type==="final") body.appendChild(renderFinal(a));
+
+  view.appendChild(body);
+
+  const footer = document.createElement("div");
+  footer.className="actions";
+  const btnBack = document.createElement("button");
+  btnBack.type="button";
+  btnBack.className="btn secondary";
+  btnBack.textContent="Volver al menú";
+  btnBack.addEventListener("click", () => {
+    view.classList.remove("active");
+    view.innerHTML="";
+  });
+  footer.appendChild(btnBack);
+  view.appendChild(footer);
+
+  saveState();
+}
+
+/* =========================
+   ACT 1: MAP BASE
+========================= */
+function renderMapBase(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+  prog.answers.homeEntity = prog.answers.homeEntity || "";
+  prog.answers.marked = prog.answers.marked || [];
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Selecciona tu entidad y marca 3 a 5 entidades adicionales. Esto simula tu “mapa base” para ubicar desastres.
+    </p>
+    <div class="hint">Tip: En clase, el mapa físico/impreso puede acompañar esta evidencia digital.</div>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Mi entidad</h3>`;
+  const sel = document.createElement("select");
+  sel.innerHTML = `<option value="">Selecciona...</option>` + DATA.entities.map(e=>`<option>${escapeHtml(e)}</option>`).join("");
+  sel.value = prog.answers.homeEntity || "";
+  sel.addEventListener("change", ()=>{
+    prog.answers.homeEntity = sel.value;
+    saveState();
+  });
+  box.appendChild(sel);
+  wrap.appendChild(box);
+
+  const marks = document.createElement("div");
+  marks.className="q";
+  marks.innerHTML = `<h3>Entidades marcadas (3–5)</h3>
+    <div class="hint">Marca entidades donde investigarás desastres (además de tu entidad).</div>
+  `;
+
+  const grid = document.createElement("div");
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
+  grid.style.gap = "10px";
+  grid.style.marginTop = "10px";
+
+  DATA.entities.forEach(ent=>{
+    const idc = "mk_" + slug(ent);
+    const lab = document.createElement("label");
+    lab.style.display="flex";
+    lab.style.gap="10px";
+    lab.style.alignItems="center";
+    lab.style.cursor="pointer";
+    lab.style.padding="8px 10px";
+    lab.style.border="1px solid rgba(255,255,255,.14)";
+    lab.style.borderRadius="12px";
+    lab.style.background="rgba(255,255,255,.05)";
+
+    const cb = document.createElement("input");
+    cb.type="checkbox";
+    cb.id = idc;
+    cb.checked = prog.answers.marked.includes(ent);
+
+    cb.addEventListener("change", ()=>{
+      const set = new Set(prog.answers.marked);
+      if(cb.checked) set.add(ent); else set.delete(ent);
+      prog.answers.marked = [...set];
+      saveState();
+    });
+
+    const sp = document.createElement("span");
+    sp.style.color="var(--muted)";
+    sp.textContent = ent;
+
+    lab.appendChild(cb);
+    lab.appendChild(sp);
+    grid.appendChild(lab);
+  });
+
+  marks.appendChild(grid);
+  wrap.appendChild(marks);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const home = (prog.answers.homeEntity || "").trim();
+    const n = prog.answers.marked.length;
+    const ok = home && n>=3 && n<=5;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {homeEntity: home, marked: prog.answers.marked});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Mapa base registrado.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Selecciona tu entidad y marca 3–5 entidades.</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 2: EVENTS TABLE
+========================= */
+function renderEvents(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+  prog.answers.events = prog.answers.events || [];
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Agrega al menos 5 eventos. Después, usarás estos datos para comparar y argumentar.</p>`;
+
+  const form = document.createElement("div");
+  form.className="q";
+  form.innerHTML = `
+    <h3>Agregar evento</h3>
+    <div class="row">
+      <div style="flex:1;min-width:220px">
+        <div class="hint" style="margin:0 0 6px">Entidad</div>
+        <select id="ev_entity"></select>
+      </div>
+      <div style="flex:2;min-width:260px">
+        <div class="hint" style="margin:0 0 6px">Lugar (municipio / región)</div>
+        <input id="ev_place" type="text" placeholder="Ej. Monterrey / Costa / Sierra..." />
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:2;min-width:260px">
+        <div class="hint" style="margin:0 0 6px">Evento / desastre</div>
+        <input id="ev_name" type="text" placeholder="Ej. Inundación, sequía, incendio forestal..." />
+      </div>
+      <div style="flex:1;min-width:170px">
+        <div class="hint" style="margin:0 0 6px">Año (aprox.)</div>
+        <input id="ev_year" type="text" placeholder="Ej. 2010 / 2015 aprox." />
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="hint" style="margin:0 0 6px">Tipo</div>
+        <select id="ev_type"></select>
+      </div>
+    </div>
+  `;
+  wrap.appendChild(form);
+
+  // Populate selects
+  const sEnt = form.querySelector("#ev_entity");
+  const home = state.progress["a1"]?.answers?.homeEntity || "";
+  const marked = state.progress["a1"]?.answers?.marked || [];
+  const suggested = [home, ...marked].filter(Boolean);
+  const options = (suggested.length ? suggested : DATA.entities);
+
+  sEnt.innerHTML = `<option value="">Selecciona...</option>` + options.map(e=>`<option>${escapeHtml(e)}</option>`).join("");
+  sEnt.value = home || "";
+
+  const sType = form.querySelector("#ev_type");
+  sType.innerHTML = DATA.hazardTypes.map(t=>`<option>${escapeHtml(t)}</option>`).join("");
+
+  const actionsTop = document.createElement("div");
+  actionsTop.className="actions";
+
+  const btnAdd = document.createElement("button");
+  btnAdd.type="button";
+  btnAdd.className="btn";
+  btnAdd.textContent="Agregar";
+  btnAdd.addEventListener("click", ()=>{
+    const entity = sEnt.value.trim();
+    const place  = form.querySelector("#ev_place").value.trim();
+    const name   = form.querySelector("#ev_name").value.trim();
+    const year   = form.querySelector("#ev_year").value.trim();
+    const type   = sType.value;
+
+    if(!entity || !place || !name){
+      alert("Completa Entidad, Lugar y Evento.");
+      return;
+    }
+    prog.answers.events.push({entity, place, name, year, type});
+    saveState();
+    openActivity(a.id);
+  });
+
+  actionsTop.appendChild(btnAdd);
+  wrap.appendChild(actionsTop);
+
+  const list = document.createElement("div");
+  list.className="q";
+  list.innerHTML = `<h3>Eventos registrados (evidencia)</h3><div class="hint">Estos datos representan tu “mapa” (localización por entidad/lugar).</div>`;
+  const holder = document.createElement("div");
+  holder.style.overflow="auto";
+
+  const rows = prog.answers.events.map((e, i)=>`
+    <tr>
+      <td>${escapeHtml(e.entity)}</td>
+      <td>${escapeHtml(e.place)}</td>
+      <td>${escapeHtml(e.name)}</td>
+      <td>${escapeHtml(e.year || "—")}</td>
+      <td>${escapeHtml(e.type)}</td>
+      <td style="text-align:right"><button data-del="${i}" class="btn secondary" style="padding:6px 10px;border-radius:12px">Eliminar</button></td>
+    </tr>
+  `).join("");
+
+  holder.innerHTML = `
+    <table>
+      <thead><tr><th>Entidad</th><th>Lugar</th><th>Evento</th><th>Año</th><th>Tipo</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="6" style="color:rgba(255,255,255,.85)">Aún no hay eventos.</td></tr>`}</tbody>
+    </table>
+  `;
+  list.appendChild(holder);
+  wrap.appendChild(list);
+
+  list.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const idx = Number(btn.dataset.del);
+      prog.answers.events.splice(idx, 1);
+      saveState();
+      openActivity(a.id);
+    });
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const n = prog.answers.events.length;
+    const ok = n >= 5;
+    const scorePct = ok ? 100 : Math.round((Math.min(n,5)/5)*70);
+
+    markDone(a.id, scorePct, {events: prog.answers.events});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Registro de mapa (eventos) guardado.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Registra al menos 5 eventos.</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 3: CLASSIFY + JUSTIFY (por evento)
+========================= */
+function renderClassifyJust(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+  prog.answers.items = prog.answers.items || [];
+
+  const events = (state.progress["a2"]?.answers?.events || []).map((e, idx)=>({idx, ...e}));
+  const wrap = document.createElement("div");
+
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Para cada evento: confirma el tipo y escribe una justificación breve (“porque…”).
+    </p>
+    <div class="hint">Criterio: al menos 5 justificaciones completas (mín. 12 caracteres).</div>
+  `;
+
+  if(!events.length){
+    const warn = document.createElement("div");
+    warn.className="q";
+    warn.innerHTML = `<h3>Primero registra eventos</h3><p style="margin:0;color:var(--muted)">Ve a la Actividad 2 y agrega eventos para poder clasificar.</p>`;
+    wrap.appendChild(warn);
+    return wrap;
+  }
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Clasificación y justificación (evidencia)</h3>`;
+  const holder = document.createElement("div");
+  holder.style.overflow="auto";
+
+  const rows = events.map(e=>{
+    const key = "ev_" + e.idx;
+    const savedType = prog.answers[key+"_type"] || e.type || DATA.hazardTypes[0];
+    const savedWhy  = prog.answers[key+"_why"] || "";
+    return `
+      <tr>
+        <td><b>${escapeHtml(e.entity)}</b><br/><span style="color:${cssMuted()}">${escapeHtml(e.place)}</span></td>
+        <td>${escapeHtml(e.name)}<br/><span style="color:${cssMuted()}">${escapeHtml(e.year||"—")}</span></td>
+        <td>
+          <select data-type="${e.idx}">
+            ${DATA.hazardTypes.map(t=>`<option ${t===savedType?"selected":""}>${escapeHtml(t)}</option>`).join("")}
+          </select>
+          <div style="margin-top:8px">
+            <textarea data-why="${e.idx}" placeholder="Justificación: Es ... porque ...">${escapeHtml(savedWhy)}</textarea>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  holder.innerHTML = `
+    <table>
+      <thead><tr><th>Entidad / lugar</th><th>Evento</th><th>Tipo + justificación</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  box.appendChild(holder);
+  wrap.appendChild(box);
+
+  // Bind
+  holder.querySelectorAll("select[data-type]").forEach(sel=>{
+    sel.addEventListener("change", ()=>{
+      const idx = sel.getAttribute("data-type");
+      prog.answers["ev_"+idx+"_type"] = sel.value;
+      saveState();
+    });
+  });
+  holder.querySelectorAll("textarea[data-why]").forEach(ta=>{
+    ta.addEventListener("input", ()=>{
+      const idx = ta.getAttribute("data-why");
+      prog.answers["ev_"+idx+"_why"] = ta.value;
+      saveState();
+    });
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const nOk = events.filter(e=>{
+      const why = (prog.answers["ev_"+e.idx+"_why"] || "").trim();
+      return why.length >= 12;
+    }).length;
+
+    const ok = nOk >= Math.min(5, events.length);
+    const scorePct = ok ? 100 : Math.round((Math.min(nOk,5)/5)*70);
+
+    markDone(a.id, scorePct, {classified: buildClassifyEvidence(events, prog.answers)});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Clasificación y justificaciones guardadas.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa al menos 5 justificaciones (mín. 12 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+function buildClassifyEvidence(events, ans){
+  return events.map(e=>{
+    return {
+      entity:e.entity, place:e.place, name:e.name, year:e.year||"",
+      type: ans["ev_"+e.idx+"_type"] || e.type || "",
+      why: (ans["ev_"+e.idx+"_why"] || "").trim()
+    };
+  });
+}
+
+/* =========================
+   ACT 4: COMPARE ENTITIES
+========================= */
+function renderCompare(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const events = (state.progress["a2"]?.answers?.events || []);
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Elige dos entidades y compara: ¿qué desastres aparecen en una y no en otra? Explica causas posibles.</p>`;
+
+  if(!events.length){
+    const warn = document.createElement("div");
+    warn.className="q";
+    warn.innerHTML = `<h3>Primero registra eventos</h3><p style="margin:0;color:var(--muted)">Ve a la Actividad 2 y agrega eventos para poder comparar.</p>`;
+    wrap.appendChild(warn);
+    return wrap;
+  }
+
+  const entitiesFromEvents = [...new Set(events.map(e=>e.entity))].sort();
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Comparación (evidencia)</h3><div class="hint">Criterio: 1 diferencia clara + 1 argumento breve (mín. 25 caracteres).</div>`;
+
+  const row = document.createElement("div");
+  row.className="row";
+
+  const selA = document.createElement("select");
+  selA.innerHTML = `<option value="">Entidad A...</option>` + entitiesFromEvents.map(e=>`<option>${escapeHtml(e)}</option>`).join("");
+  selA.value = prog.answers.entA || "";
+
+  const selB = document.createElement("select");
+  selB.innerHTML = `<option value="">Entidad B...</option>` + entitiesFromEvents.map(e=>`<option>${escapeHtml(e)}</option>`).join("");
+  selB.value = prog.answers.entB || "";
+
+  selA.addEventListener("change", ()=>{ prog.answers.entA = selA.value; saveState(); renderDiff(); });
+  selB.addEventListener("change", ()=>{ prog.answers.entB = selB.value; saveState(); renderDiff(); });
+
+  row.appendChild(wrapField("Entidad A", selA));
+  row.appendChild(wrapField("Entidad B", selB));
+
+  box.appendChild(row);
+
+  const diffBox = document.createElement("div");
+  diffBox.style.marginTop="10px";
+  box.appendChild(diffBox);
+
+  wrap.appendChild(box);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const entA = (prog.answers.entA||"").trim();
+    const entB = (prog.answers.entB||"").trim();
+    const onlyA = (prog.answers.onlyA||"").trim();
+    const onlyB = (prog.answers.onlyB||"").trim();
+    const why = (prog.answers.whyDiff||"").trim();
+
+    const ok = entA && entB && (onlyA || onlyB) && why.length>=25;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {entA, entB, onlyA, onlyB, why});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Comparación guardada.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Elige A y B, escribe una diferencia (solo A o solo B) y argumenta (mín. 25 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  renderDiff();
+  return wrap;
+
+  function renderDiff(){
+    diffBox.innerHTML = "";
+    const entA = selA.value;
+    const entB = selB.value;
+
+    if(!entA || !entB || entA===entB){
+      const note = document.createElement("div");
+      note.className="q";
+      note.innerHTML = `<h3>Selecciona dos entidades diferentes</h3><p style="margin:0;color:var(--muted)">Así podrás observar similitudes y diferencias.</p>`;
+      diffBox.appendChild(note);
+      return;
+    }
+
+    const evA = events.filter(e=>e.entity===entA).map(e=>e.name);
+    const evB = events.filter(e=>e.entity===entB).map(e=>e.name);
+
+    const setA = new Set(evA.map(norm));
+    const setB = new Set(evB.map(norm));
+
+    const onlyAList = evA.filter(n=>!setB.has(norm(n)));
+    const onlyBList = evB.filter(n=>!setA.has(norm(n)));
+
+    const sug = document.createElement("div");
+    sug.className="q";
+    sug.innerHTML = `<h3>Sugerencias (según tu registro)</h3>
+      <div class="hint">Puedes copiar una opción y luego argumentar causas.</div>
+      <div style="margin-top:8px">
+        <b style="color:${cssInk()}">Solo en A (${escapeHtml(entA)}):</b>
+        <div style="color:${cssMuted()}; margin-top:4px">${escapeHtml(onlyAList.join(", ") || "—")}</div>
+      </div>
+      <div style="margin-top:8px">
+        <b style="color:${cssInk()}">Solo en B (${escapeHtml(entB)}):</b>
+        <div style="color:${cssMuted()}; margin-top:4px">${escapeHtml(onlyBList.join(", ") || "—")}</div>
+      </div>
+    `;
+    diffBox.appendChild(sug);
+
+    const fill = document.createElement("div");
+    fill.className="q";
+    fill.innerHTML = `<h3>Completa tu comparación</h3>`;
+
+    const onlyA = document.createElement("input");
+    onlyA.type="text";
+    onlyA.placeholder = `Un desastre que ocurre en ${entA} y no en ${entB}...`;
+    onlyA.value = prog.answers.onlyA || "";
+    onlyA.addEventListener("input", ()=>{ prog.answers.onlyA = onlyA.value; saveState(); });
+
+    const onlyB = document.createElement("input");
+    onlyB.type="text";
+    onlyB.placeholder = `Un desastre que ocurre en ${entB} y no en ${entA}...`;
+    onlyB.value = prog.answers.onlyB || "";
+    onlyB.addEventListener("input", ()=>{ prog.answers.onlyB = onlyB.value; saveState(); });
+
+    const why = document.createElement("textarea");
+    why.placeholder = "Argumenta causas: clima, relieve, cercanía al mar, deforestación, uso de suelo, industria, manejo de fuego, etc.";
+    why.value = prog.answers.whyDiff || "";
+    why.addEventListener("input", ()=>{ prog.answers.whyDiff = why.value; saveState(); });
+
+    fill.appendChild(wrapField("Solo en A", onlyA));
+    fill.appendChild(wrapField("Solo en B", onlyB));
+    fill.appendChild(wrapField("Argumento de causas", why));
+    diffBox.appendChild(fill);
+  }
+}
+
+function wrapField(label, el){
+  const box = document.createElement("div");
+  box.style.flex="1";
+  box.style.minWidth="220px";
+  const lab = document.createElement("div");
+  lab.className="hint";
+  lab.style.margin="0 0 6px";
+  lab.textContent = label;
+  box.appendChild(lab);
+  box.appendChild(el);
+  return box;
+}
+
+function norm(s){ return String(s||"").toLowerCase().trim(); }
+
+/* =========================
+   ACT 5: ARGUE (andamio)
+========================= */
+function renderArgue(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Construye argumentos sobre por qué cierto desastre ocurre en una entidad y no en otra.
+    </p>
+    <div class="hint">Criterio: 2 argumentos completos (mín. 60 caracteres cada uno).</div>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Andamio de argumentación (evidencia)</h3>`;
+
+  // Argumento 1
+  box.appendChild(argBlock(1));
+  // Argumento 2
+  box.appendChild(argBlock(2));
+
+  wrap.appendChild(box);
+
+  const prev = document.createElement("div");
+  prev.className="q";
+  prev.innerHTML = `<h3>Vista previa</h3><div id="argPrev" style="white-space:pre-wrap;color:var(--muted)"></div>`;
+  wrap.appendChild(prev);
+
+  function updatePrev(){
+    const t1 = buildArgText(1);
+    const t2 = buildArgText(2);
+    prev.querySelector("#argPrev").textContent =
+`ARGUMENTO 1
+${t1 || "—"}
+
+ARGUMENTO 2
+${t2 || "—"}
+`;
+  }
+
+  updatePrev();
+  wrap.querySelectorAll("input,textarea").forEach(el=>{
+    el.addEventListener("input", updatePrev);
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const t1 = buildArgText(1).trim();
+    const t2 = buildArgText(2).trim();
+    const ok = t1.length>=60 && t2.length>=60;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {arg1:t1, arg2:t2});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Argumentos guardados.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa 2 argumentos (mín. 60 caracteres cada uno).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function argBlock(n){
+    const b = document.createElement("div");
+    b.className="q";
+    b.innerHTML = `<h3>Argumento ${n}</h3>`;
+
+    const r1 = document.createElement("textarea");
+    r1.placeholder = "Porque... (causa: clima, relieve, cercanía al mar, deforestación, industria, etc.)";
+    r1.value = prog.answers[`a${n}_porque`] || "";
+    r1.addEventListener("input", ()=>{ prog.answers[`a${n}_porque`] = r1.value; saveState(); });
+
+    const r2 = document.createElement("textarea");
+    r2.placeholder = "Esto provoca... (efecto / consecuencia)";
+    r2.value = prog.answers[`a${n}_provoca`] || "";
+    r2.addEventListener("input", ()=>{ prog.answers[`a${n}_provoca`] = r2.value; saveState(); });
+
+    const r3 = document.createElement("textarea");
+    r3.placeholder = "Evidencia del mapa/registro... (menciona entidad, lugar o evento)";
+    r3.value = prog.answers[`a${n}_evid`] || "";
+    r3.addEventListener("input", ()=>{ prog.answers[`a${n}_evid`] = r3.value; saveState(); });
+
+    const r4 = document.createElement("textarea");
+    r4.placeholder = "Conclusión... (por eso ocurre aquí y no allá / o es más frecuente aquí)";
+    r4.value = prog.answers[`a${n}_concl`] || "";
+    r4.addEventListener("input", ()=>{ prog.answers[`a${n}_concl`] = r4.value; saveState(); });
+
+    b.appendChild(r1);
+    b.appendChild(r2);
+    b.appendChild(r3);
+    b.appendChild(r4);
+    return b;
+  }
+
+  function buildArgText(n){
+    const p = (prog.answers[`a${n}_porque`] || "").trim();
+    const pr = (prog.answers[`a${n}_provoca`] || "").trim();
+    const ev = (prog.answers[`a${n}_evid`] || "").trim();
+    const c = (prog.answers[`a${n}_concl`] || "").trim();
+    const parts = [];
+    if(p) parts.push("Porque: " + p);
+    if(pr) parts.push("Esto provoca: " + pr);
+    if(ev) parts.push("Evidencia: " + ev);
+    if(c) parts.push("Conclusión: " + c);
+    return parts.join("\n");
+  }
+}
+
+/* =========================
+   ACT 6: FINAL PRODUCT
+========================= */
+function renderFinal(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Crea tu “mapa explicativo” en forma textual: leyenda, conclusiones y acciones.</p>`;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Producto final (evidencia)</h3>
+    <div class="hint">Incluye: leyenda (símbolos), 3 conclusiones y 2 acciones de prevención/mitigación.</div>
+  `;
+
+  // Leyenda editable
+  const legend = document.createElement("div");
+  legend.className="q";
+  legend.innerHTML = `<h3>Leyenda</h3>`;
+  const lTa = document.createElement("textarea");
+  lTa.placeholder = "Ej.\n● Fenómeno natural\n■ Acción humana\n▲ Combinación";
+  lTa.value = prog.answers.legend || DATA.legend.map(x=>`${x.sym} ${x.label}`).join("\n");
+  lTa.addEventListener("input", ()=>{ prog.answers.legend = lTa.value; saveState(); updatePreview(); });
+  legend.appendChild(lTa);
+  box.appendChild(legend);
+
+  // Conclusiones (3)
+  box.appendChild(textBlock("c1","Conclusión 1", "Ej. En entidades costeras hay más riesgo de huracanes...", prog.answers.c1));
+  box.appendChild(textBlock("c2","Conclusión 2", "Ej. En zonas con bosque y sequía aumentan incendios...", prog.answers.c2));
+  box.appendChild(textBlock("c3","Conclusión 3", "Ej. Donde hay industria sin control puede haber contaminación...", prog.answers.c3));
+
+  // Acciones (2)
+  box.appendChild(textBlock("ac1","Acción 1 (prevención/mitigación)", "Ej. No tirar basura en arroyos; limpieza comunitaria...", prog.answers.ac1));
+  box.appendChild(textBlock("ac2","Acción 2 (prevención/mitigación)", "Ej. Plan familiar/escolar y rutas de evacuación...", prog.answers.ac2));
+
+  // Autoevaluación
+  const auto = document.createElement("div");
+  auto.className="q";
+  auto.innerHTML = `<h3>Autoevaluación</h3>
+    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+      <input id="av1" type="checkbox" />
+      <span style="color:var(--muted)">Mi registro de eventos (mapa) está completo.</span>
+    </label>
+    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:8px">
+      <input id="av2" type="checkbox" />
+      <span style="color:var(--muted)">Comparé entidades y escribí causas.</span>
+    </label>
+    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:8px">
+      <input id="av3" type="checkbox" />
+      <span style="color:var(--muted)">Mis conclusiones y acciones son claras.</span>
+    </label>
+  `;
+  box.appendChild(auto);
+
+  wrap.appendChild(box);
+
+  const prev = document.createElement("div");
+  prev.className="q";
+  prev.innerHTML = `<h3>Vista previa del producto</h3><div id="finalPrev" style="white-space:pre-wrap;color:var(--muted)"></div>`;
+  wrap.appendChild(prev);
+
+  // Restore checks
+  ["av1","av2","av3"].forEach(k=>{
+    const el = auto.querySelector("#"+k);
+    el.checked = !!prog.answers[k];
+    el.addEventListener("change", ()=>{ prog.answers[k]=el.checked; saveState(); });
+  });
+
+  // Update preview
+  function updatePreview(){
+    const txt =
+`MAPA EXPLICATIVO (texto)
+LEYENDA:
+${(prog.answers.legend || "").trim() || "—"}
+
+CONCLUSIONES:
+1) ${(prog.answers.c1 || "").trim() || "—"}
+2) ${(prog.answers.c2 || "").trim() || "—"}
+3) ${(prog.answers.c3 || "").trim() || "—"}
+
+ACCIONES:
+A) ${(prog.answers.ac1 || "").trim() || "—"}
+B) ${(prog.answers.ac2 || "").trim() || "—"}
+`;
+    prev.querySelector("#finalPrev").textContent = txt;
+  }
+  updatePreview();
+
+  wrap.querySelectorAll("textarea").forEach(t=>{
+    t.addEventListener("input", updatePreview);
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Finalizar y guardar";
+  btnVerify.addEventListener("click", ()=>{
+    const legendOk = (prog.answers.legend||"").trim().length>=10;
+    const cOk = [(prog.answers.c1||""),(prog.answers.c2||""),(prog.answers.c3||"")].every(t=>t.trim().length>=20);
+    const aOk = [(prog.answers.ac1||""),(prog.answers.ac2||"")].every(t=>t.trim().length>=20);
+
+    const ok = legendOk && cOk && aOk;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      legend:(prog.answers.legend||"").trim(),
+      c1:(prog.answers.c1||"").trim(),
+      c2:(prog.answers.c2||"").trim(),
+      c3:(prog.answers.c3||"").trim(),
+      ac1:(prog.answers.ac1||"").trim(),
+      ac2:(prog.answers.ac2||"").trim(),
+      preview: prev.querySelector("#finalPrev").textContent
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Producto final guardado</div><div style="color:var(--muted);margin-top:4px">Listo para imprimir.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Leyenda (≥10), 3 conclusiones (≥20 c/u) y 2 acciones (≥20 c/u).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function textBlock(key, title, ph, value){
+    const b = document.createElement("div");
+    b.className="q";
+    b.innerHTML = `<h3>${escapeHtml(title)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.placeholder = ph;
+    ta.value = value || "";
+    ta.addEventListener("input", ()=>{ prog.answers[key] = ta.value; saveState(); });
+    b.appendChild(ta);
+    return b;
+  }
+}
+
+/* =========================
+   PROGRESS / HUD
+========================= */
+function ensureProgress(activityId){
+  if(!state.progress[activityId]){
+    state.progress[activityId] = { done:false, score:0, answers:{}, evidence:{} };
+  }
+}
+function markDone(activityId, scorePct, evidence){
+  ensureProgress(activityId);
+  state.progress[activityId].score = scorePct;
+  state.progress[activityId].evidence = evidence || {};
+  state.progress[activityId].done = (scorePct >= 70) || (scorePct === 100); // criterio simple
+  saveState();
+}
+function updateHUD(){
+  document.getElementById("studentNameLbl").textContent = state.student.name ? state.student.name : "Sin nombre";
+  document.getElementById("studentGroupLbl").textContent = state.student.group ? state.student.group : "—";
+  document.getElementById("timeLbl").textContent = formatTime(state.elapsedSec);
+
+  const total = DATA.activities.length;
+  let doneCount = 0;
+  DATA.activities.forEach(a=>{
+    if(state.progress[a.id]?.done) doneCount++;
+  });
+
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById("scorePct").textContent = pct;
+  document.getElementById("bar").style.width = pct + "%";
+}
+function isAllDone(){
+  return DATA.activities.every(a => (state.progress[a.id] && state.progress[a.id].done));
+}
+
+/* =========================
+   TIMER (se detiene al completar)
+========================= */
+function startTimerIfNeeded(){
+  if(!state.startedAt){
+    state.startedAt = Date.now();
+    state.timerRunning = true;
+    saveState();
+  }
+  if(state.timerRunning){
+    tickTimer();
+    window.__odaTimer = window.setInterval(tickTimer, 1000);
+  }
+}
+function tickTimer(){
+  if(!state.timerRunning) return;
+  state.elapsedSec += 1;
+  saveState();
+  updateHUD();
+}
+function stopTimer(){
+  state.timerRunning = false;
+  saveState();
+  if(window.__odaTimer) window.clearInterval(window.__odaTimer);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+function showOverlay(){ document.getElementById("overlay").classList.add("show"); }
+function hideOverlay(){ document.getElementById("overlay").classList.remove("show"); }
+
+/* =========================
+   PRINT REPORT
+========================= */
+function printReport(){
+  const meta = [];
+  meta.push(`<b>Estudiante:</b> ${escapeHtml(state.student.name || "—")}`);
+  meta.push(`<b>Grupo:</b> ${escapeHtml(state.student.group || "—")}`);
+  meta.push(`<b>Fecha:</b> ${new Date().toLocaleDateString("es-MX")}`);
+  meta.push(`<b>Tiempo:</b> ${escapeHtml(formatTime(state.elapsedSec))}`);
+
+  const total = DATA.activities.length;
+  const doneCount = DATA.activities.filter(a=>state.progress[a.id]?.done).length;
+
+  document.getElementById("printMeta").innerHTML = meta.join(" &nbsp;|&nbsp; ");
+  document.getElementById("printResults").innerHTML =
+    `<p><b>Actividades completadas:</b> ${doneCount} / ${total}</p>`;
+
+  const out = [];
+  DATA.activities.forEach((a, idx)=>{
+    const p = state.progress[a.id] || {};
+    out.push(`<div class="printQ"><b>${idx+1}. ${escapeHtml(a.title)} (${p.done ? "Completada":"Pendiente"})</b></div>`);
+
+    if(a.type==="mapbase"){
+      const ev = p.evidence || {};
+      out.push(`<div class="printQ"><b>Mi entidad:</b> ${escapeHtml(ev.homeEntity || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Entidades marcadas:</b> ${escapeHtml((ev.marked || []).join(", ") || "—")}</div>`);
+    }
+
+    if(a.type==="events"){
+      const ev = p.evidence || {};
+      const list = ev.events || [];
+      if(list.length){
+        out.push(`<div class="printQ"><b>Registro de eventos</b></div>`);
+        out.push(`<table><thead><tr><th>Entidad</th><th>Lugar</th><th>Evento</th><th>Año</th><th>Tipo</th></tr></thead><tbody>` +
+          list.map(e=>`<tr><td>${escapeHtml(e.entity)}</td><td>${escapeHtml(e.place)}</td><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.year||"—")}</td><td>${escapeHtml(e.type)}</td></tr>`).join("")
+          + `</tbody></table>`);
+      } else out.push(`<div class="printQ">Sin eventos registrados.</div>`);
+    }
+
+    if(a.type==="classifyJust"){
+      const ev = p.evidence || {};
+      const list = ev.classified || [];
+      if(list.length){
+        out.push(`<div class="printQ"><b>Clasificación + justificación</b></div>`);
+        out.push(`<table><thead><tr><th>Entidad</th><th>Lugar</th><th>Evento</th><th>Tipo</th><th>Justificación</th></tr></thead><tbody>` +
+          list.map(e=>`<tr><td>${escapeHtml(e.entity)}</td><td>${escapeHtml(e.place)}</td><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.type)}</td><td>${escapeHtml(e.why||"—")}</td></tr>`).join("")
+          + `</tbody></table>`);
+      } else out.push(`<div class="printQ">Sin clasificación registrada.</div>`);
+    }
+
+    if(a.type==="compare"){
+      const ev = p.evidence || {};
+      out.push(`<div class="printQ"><b>Entidad A:</b> ${escapeHtml(ev.entA || "—")} &nbsp;&nbsp; <b>Entidad B:</b> ${escapeHtml(ev.entB || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Solo en A:</b> ${escapeHtml(ev.onlyA || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Solo en B:</b> ${escapeHtml(ev.onlyB || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Argumento de causas:</b> ${escapeHtml(ev.why || "—")}</div>`);
+    }
+
+    if(a.type==="argue"){
+      const ev = p.evidence || {};
+      out.push(`<div class="printQ"><b>Argumento 1</b><br/>${escapeHtml(ev.arg1 || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Argumento 2</b><br/>${escapeHtml(ev.arg2 || "—")}</div>`);
+    }
+
+    if(a.type==="final"){
+      const ev = p.evidence || {};
+      out.push(`<div class="printQ"><b>Producto final</b></div>`);
+      out.push(`<div class="printQ" style="white-space:pre-wrap">${escapeHtml(ev.preview || "")}</div>`);
+    }
+
+    out.push(`<hr>`);
+  });
+
+  document.getElementById("printAnswers").innerHTML = out.join("");
+  window.print();
+}
+
+/* =========================
+   STUDENT / RESET
+========================= */
+function setStudent(){
+  const name = prompt("Nombre del estudiante:", state.student.name || "");
+  if(name === null) return;
+  const group = prompt("Grupo:", state.student.group || "");
+  if(group === null) return;
+
+  state.student.name = (name||"").trim();
+  state.student.group = (group||"").trim();
+  saveState();
+  updateHUD();
+}
+
+function resetAll(){
+  const ok = confirm("¿Seguro que deseas reiniciar TODA la ODA? Se borrarán evidencias y progreso.");
+  if(!ok) return;
+
+  localStorage.removeItem(STORE_KEY);
+  state = {
+    startedAt: null,
+    elapsedSec: 0,
+    timerRunning: false,
+    student: { name:"", group:"" },
+    progress: {}
+  };
+
+  renderMenu();
+  updateHUD();
+  startTimerIfNeeded();
+
+  const view = document.getElementById("view");
+  view.classList.remove("active");
+  view.innerHTML = "";
+  hideOverlay();
+}
+
+/* =========================
+   STORAGE
+========================= */
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+/* =========================
+   HELPERS
+========================= */
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec % 60;
+  return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+function slug(s){ return String(s||"").toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9\-áéíóúñ]/gi,""); }
+function cssMuted(){ return "rgba(255,255,255,.88)"; }
+function cssInk(){ return "#ffffff"; }
+</script>
+</body>
+</html>

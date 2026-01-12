@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prevención de desastres | ODA</title>
+
+  <style>
+    :root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+
+  --card:rgba(255,255,255,.15);
+  --panel:rgba(0,0,0,.20);
+  --panel2:rgba(0,0,0,.18);
+
+  --ink:#ffffff;
+  --muted:rgba(255,255,255,.95);
+
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --btnInk:#1b5e20;
+
+  --ok:rgba(76,175,80,.35);
+  --bad:rgba(244,67,54,.30);
+  --warn:rgba(255,193,7,.28);
+  --line:rgba(255,255,255,.16);
+
+  /* Compatibilidad con plantillas previas */
+  --bgA:var(--g1);
+  --bgB:var(--g2);
+  --bgC:var(--g2);
+
+  --cardRadius:18px;
+  --shadow: 0 10px 30px rgba(0,0,0,.28);
+  --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
+}
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--ink);
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* Marca institucional */
+    .watermark{
+      position:fixed;
+      left:18px;
+      bottom:14px;
+      width:95px;
+      opacity:.35;
+      pointer-events:none;
+      z-index:1;
+    }
+    .signature{
+      position:fixed;
+      right:16px;
+      bottom:14px;
+      width:100px;
+      opacity:1;
+      pointer-events:none;
+      z-index:1;
+    }
+    .credit{
+      position:fixed;
+      right:16px;
+      bottom:120px;
+      font-size:12px;
+      opacity:.9;
+      z-index:1;
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      padding:18px 16px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .titleBlock{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:14px 14px 12px;
+      min-width:min(680px, 100%);
+    }
+
+    .h1{
+      margin:0 0 6px;
+      font-size:20px;
+      letter-spacing:.2px;
+      font-weight:900;
+    }
+    .meta{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.38;
+    }
+    .meta b{color:var(--ink)}
+    .meta .pill{
+      display:inline-block;
+      margin-top:7px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:12px;
+    }
+
+    .hud{
+      display:flex;
+      gap:10px;
+      align-items:stretch;
+      flex-wrap:wrap;
+      min-width:min(380px, 100%);
+      justify-content:flex-end;
+    }
+
+    .hudCard{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:12px 12px 10px;
+      min-width:180px;
+    }
+    .hudLabel{font-size:12px; color:var(--muted); margin:0}
+    .hudValue{font-size:18px; font-weight:900; margin:4px 0 0}
+
+    .progress{
+      height:10px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, rgba(242,207,99,.95), rgba(74,222,128,.95));
+      transition:width .35s ease;
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      margin:12px auto 140px;
+      padding:0 16px;
+    }
+
+    .panel{
+      background:rgba(7,33,24,.74);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Menú */
+    .menu{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      padding:16px;
+    }
+    @media (max-width:900px){ .menu{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+    @media (max-width:520px){ .menu{grid-template-columns:1fr;} }
+
+    .menuBtn{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--ink);
+      cursor:pointer;
+      transition:transform .08s ease, background .15s ease;
+      text-align:left;
+    }
+    .menuBtn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10)}
+    .menuBtn:active{transform:translateY(0px)}
+    .menuBtn small{display:block; color:var(--muted); margin-top:3px; font-size:12px}
+    .badge{
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.10);
+      white-space:nowrap;
+    }
+    .badge.ok{background:rgba(74,222,128,.18); border-color:rgba(74,222,128,.28)}
+    .badge.todo{background:rgba(242,207,99,.16); border-color:rgba(242,207,99,.26)}
+
+    /* Vistas */
+    .view{
+      display:none;
+      padding:16px;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+    .view.active{display:block}
+
+    .card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-bottom:12px;
+    }
+    .card h2{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); line-height:1.4}
+
+    .q{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+    }
+    .q h3{margin:0 0 8px; font-size:14px; letter-spacing:.2px}
+    .q .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+    input[type="text"], input[type="number"], textarea, select{
+      width:100%;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--ink);
+      padding:10px 10px;
+      border-radius:12px;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:90px; resize:vertical}
+
+    .dragList{display:flex; flex-direction:column; gap:8px; margin-top:8px}
+    .dragItem{
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px dashed rgba(255,255,255,.26);
+      background:rgba(255,255,255,.06);
+      cursor:grab;
+      user-select:none;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th, td{
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      vertical-align:top;
+      color:var(--ink);
+    }
+    th{background:rgba(255,255,255,.06); text-align:left}
+    tr:last-child td{border-bottom:none}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      margin-top:12px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      background:var(--btn);
+      color:var(--btnInk);
+      box-shadow:0 12px 25px rgba(0,0,0,.22);
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.10);
+      color:var(--ink);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .btn.danger{
+      background:rgba(251,113,133,.92);
+      color:#0b0b0b;
+    }
+    .btn:disabled{opacity:.55; cursor:not-allowed}
+
+    .feedback{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      display:none;
+    }
+    .feedback.show{display:block}
+    .feedback.ok{border-color:rgba(74,222,128,.35); background:rgba(74,222,128,.10)}
+    .feedback.bad{border-color:rgba(251,113,133,.35); background:rgba(251,113,133,.10)}
+    .feedback .kpi{font-weight:900}
+
+    /* Overlay final */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.68);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      padding:20px;
+    }
+    .overlay.show{display:flex}
+    .overlayCard{
+      max-width:700px;
+      width:100%;
+      background:rgba(7,33,24,.95);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      text-align:center;
+    }
+    .overlayCard h2{margin:0 0 6px}
+    .overlayCard p{margin:0; color:var(--muted)}
+    .overlayCard .actions{justify-content:center}
+
+    /* Reporte imprimible */
+    #printArea{display:none; color:#111}
+    @media print{
+      body{background:#fff}
+      header, main, .overlay, .watermark, .signature, .credit{display:none !important}
+      #printArea{display:block}
+      .printPage{
+        padding:18mm 16mm;
+        font-family: Arial, sans-serif;
+        font-size:12pt;
+      }
+      .printHeader{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        border-bottom:1px solid #ddd;
+        padding-bottom:8px;
+        margin-bottom:10px;
+      }
+      .printHeader img{height:42px}
+      .printTitle{font-size:14pt; font-weight:900; margin:0}
+      .printMeta{margin:6px 0 0; font-size:10.5pt}
+      .printBlock{
+        margin-top:10px;
+        border:1px solid #ddd;
+        padding:10px;
+        border-radius:10px;
+      }
+      .printBlock h3{margin:0 0 6px; font-size:11.5pt}
+      .printQ{margin:0 0 8px}
+      .printQ b{display:block}
+      .sigRow{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        margin-top:16px;
+      }
+      .sigLine{
+        width:48%;
+        border-top:1px solid #333;
+        padding-top:6px;
+        text-align:center;
+        font-size:10.5pt;
+      }
+      hr{border:none;border-top:1px solid #eee;margin:10px 0}
+    }
+  </style>
+</head>
+
+<body>
+  <img class="watermark" id="wm" alt="Escudo" />
+  <img class="signature" id="sig" alt="Firma" />
+  <div class="credit" id="credit">Autor: El Ruso</div>
+
+  <header>
+    <div class="topbar">
+      <div class="titleBlock">
+        <div class="h1">Prevención de desastres | ODA</div>
+        <p class="meta">
+          <b>PDA 4.1:</b> Indaga desastres asociados a fenómenos naturales y/o generados por acciones humanas ocurridos en la entidad y el país, a lo largo de la historia; utiliza entrevistas generacionales como recursos para obtener los testimonios.
+          <br/>
+          <span class="pill">Cuarto grado • Investigación + entrevistas • Evidencias imprimibles</span>
+        </p>
+      </div>
+
+      <div class="hud">
+        <div class="hudCard">
+          <p class="hudLabel">Tiempo</p>
+          <div class="hudValue" id="timeLbl">00:00</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <p class="hudLabel" style="margin-top:8px">Aciertos</p>
+          <div class="hudValue"><span id="scorePct">0</span>%</div>
+        </div>
+
+        <div class="hudCard">
+          <p class="hudLabel">Estudiante</p>
+          <div class="hudValue" style="font-size:14px; font-weight:900; line-height:1.2" id="studentNameLbl">Sin nombre</div>
+          <p class="hudLabel" style="margin-top:8px">Grupo</p>
+          <div class="hudValue" style="font-size:14px" id="studentGroupLbl">—</div>
+          <div class="actions" style="justify-content:flex-start; margin-top:10px">
+            <button class="btn secondary" id="btnSetStudent" type="button">Datos</button>
+            <button class="btn danger" id="btnResetAll" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="menu" id="menu"></div>
+      <div class="view" id="view"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="overlayCard">
+      <h2>¡Completaste la ODA!</h2>
+      <p>Tu reporte está listo para imprimir con evidencias y extracto de entrevista.</p>
+      <div class="actions">
+        <button class="btn" id="btnPrint" type="button">Imprimir resultados</button>
+        <button class="btn secondary" id="btnCloseOverlay" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reporte imprimible -->
+  <div id="printArea">
+    <div class="printPage">
+      <div class="printHeader">
+        <img id="printLogoLeft" alt="Escudo" />
+        <div style="flex:1">
+          <p class="printTitle">Reporte de evidencias – Prevención de desastres (PDA 4.1)</p>
+          <p class="printMeta" id="printMeta"></p>
+        </div>
+        <img id="printLogoRight" alt="Firma" />
+      </div>
+
+      <div class="printBlock">
+        <h3>Resultados</h3>
+        <div id="printResults"></div>
+      </div>
+
+      <div class="printBlock">
+        <h3>Evidencias: respuestas del estudiante</h3>
+        <div id="printAnswers"></div>
+      </div>
+
+      <div class="printBlock">
+        <h3>Extracto de entrevista generacional</h3>
+        <div id="printInterview"></div>
+      </div>
+
+      <div class="sigRow">
+        <div class="sigLine">Firma del estudiante</div>
+        <div class="sigLine">Firma del docente</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   ASSETS (cambia rutas si lo necesitas)
+========================= */
+const ASSETS = {
+  watermarkSrc: "imagenes/escudo.jpg",
+  signatureSrc: "imagenes/firma.png",
+  creditText: "Autor: El Ruso"
+};
+
+/* =========================
+   DATA (6 ACTIVIDADES – PDA 4.1)
+========================= */
+const DATA = {
+  activities: [
+    {
+      id:"a1",
+      title:"1) ¿Qué es un desastre y qué lo provoca?",
+      desc:"Clasifica casos: fenómeno natural, acción humana o combinación.",
+      type:"classify",
+      cards:[
+        {text:"Inundación por lluvias intensas y desbordamiento de río.", answer:"Fenómeno natural"},
+        {text:"Incendio forestal causado por quema agrícola sin control.", answer:"Acción humana"},
+        {text:"Derrame de químicos en un río por accidente industrial.", answer:"Acción humana"},
+        {text:"Sismo que provoca daños en viviendas y escuelas.", answer:"Fenómeno natural"},
+        {text:"Deslave por lluvia + deforestación en laderas.", answer:"Combinación"}
+      ],
+      interviewPrompts:[
+        "¿Recuerdas algún desastre que te hayan contado en tu familia? ¿Cuál?",
+        "¿Qué creen que lo provocó (natural, humano o combinación)?"
+      ]
+    },
+    {
+      id:"a2",
+      title:"2) Mapa de desastres: mi entidad y mi país",
+      desc:"Registra 3–5 eventos (2 locales/estatales + 1–3 nacionales) con fecha aproximada y tipo.",
+      type:"events"
+    },
+    {
+      id:"a3",
+      title:"3) Línea del tiempo: Antes, durante y después",
+      desc:"Ordena eventos y completa: qué pasó, a quién afectó, daños, aprendizajes.",
+      type:"timeline",
+      seedEvents:[
+        "Evento A (tu entidad) – año aproximado",
+        "Evento B (tu entidad) – año aproximado",
+        "Evento C (México) – año aproximado"
+      ]
+    },
+    {
+      id:"a4",
+      title:"4) Entrevista generacional guiada",
+      desc:"Registra testimonios: señales de alerta, cómo se actuó, qué faltó, qué funcionó.",
+      type:"interview",
+      questions:[
+        "¿Qué desastre recuerdas o te contaron? (lugar y año aproximado)",
+        "¿Qué señales de alerta hubo antes?",
+        "¿Qué hicieron durante el suceso?",
+        "¿Qué faltó o qué hubiera ayudado?",
+        "¿Qué funcionó y qué aprendieron?"
+      ]
+    },
+    {
+      id:"a5",
+      title:"5) Contraste de fuentes",
+      desc:"Compara testimonio vs ficha informativa (coincidencias y diferencias).",
+      type:"contrast",
+      fichaText:
+`Ficha informativa (ejemplo):
+Un desastre es un evento que provoca daños en personas, viviendas y servicios. Puede asociarse a fenómenos naturales (lluvias, sismos) o a acciones humanas (deforestación, manejo de fuego, contaminación).
+La prevención incluye: identificar riesgos, atender alertas, plan familiar/escolar, rutas de evacuación y mochila de emergencia.`
+    },
+    {
+      id:"a6",
+      title:"6) Producto final: Guía comunitaria de prevención",
+      desc:"Elabora una mini-guía con acciones antes/durante/después y un compromiso familiar. Incluye autoevaluación.",
+      type:"guide"
+    }
+  ]
+};
+
+const STORE_KEY = "ODA_PDA41_DESASTRES_VERDE_V1";
+
+/* =========================
+   STATE
+========================= */
+let state = loadState() || {
+  startedAt: null,
+  elapsedSec: 0,
+  timerRunning: false,
+  student: { name:"", group:"" },
+  progress: {},   // activityId -> { done:boolean, score:number, answers:{}, interview:"", evidence:{} }
+  usedCheat: {},  // activityId -> boolean
+};
+
+initBrand();
+renderMenu();
+updateHUD();
+startTimerIfNeeded();
+
+document.getElementById("btnSetStudent").addEventListener("click", setStudent);
+document.getElementById("btnResetAll").addEventListener("click", resetAll);
+document.getElementById("btnCloseOverlay").addEventListener("click", hideOverlay);
+document.getElementById("btnPrint").addEventListener("click", printReport);
+
+/* =========================
+   BRAND
+========================= */
+function initBrand(){
+  document.getElementById("wm").src = ASSETS.watermarkSrc;
+  document.getElementById("sig").src = ASSETS.signatureSrc;
+  document.getElementById("credit").textContent = ASSETS.creditText;
+  document.getElementById("printLogoLeft").src = ASSETS.watermarkSrc;
+  document.getElementById("printLogoRight").src = ASSETS.signatureSrc;
+}
+
+/* =========================
+   MENU
+========================= */
+function renderMenu(){
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  DATA.activities.forEach((a) => {
+    const p = state.progress[a.id] || {};
+    const done = !!p.done;
+
+    const btn = document.createElement("button");
+    btn.type="button";
+    btn.className="menuBtn";
+    btn.innerHTML = `
+      <div style="font-weight:900">
+        ${escapeHtml(a.title)}
+        <small>${escapeHtml(a.desc)}</small>
+      </div>
+      <div><span class="badge ${done ? "ok":"todo"}">${done ? "Completada":"Pendiente"}</span></div>
+    `;
+    btn.addEventListener("click", () => openActivity(a.id));
+    menu.appendChild(btn);
+  });
+
+  const rep = document.createElement("button");
+  rep.type="button";
+  rep.className="menuBtn";
+  rep.innerHTML = `<div style="font-weight:900">Reporte final<small>Imprime evidencias + entrevista</small></div><div><span class="badge">Imprimir</span></div>`;
+  rep.addEventListener("click", printReport);
+  menu.appendChild(rep);
+}
+
+function openActivity(id){
+  const a = DATA.activities.find(x => x.id === id);
+  if(!a) return;
+
+  const view = document.getElementById("view");
+  view.classList.add("active");
+  view.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className="card";
+  head.innerHTML = `<h2>${escapeHtml(a.title)}</h2><p>${escapeHtml(a.desc)}</p>`;
+  view.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className="card";
+
+  if(a.type==="classify") body.appendChild(renderClassify(a));
+  if(a.type==="events")   body.appendChild(renderEvents(a));
+  if(a.type==="timeline") body.appendChild(renderTimeline(a));
+  if(a.type==="interview")body.appendChild(renderInterview(a));
+  if(a.type==="contrast") body.appendChild(renderContrast(a));
+  if(a.type==="guide")    body.appendChild(renderGuide(a));
+
+  view.appendChild(body);
+
+  const footer = document.createElement("div");
+  footer.className="actions";
+  const btnBack = document.createElement("button");
+  btnBack.type="button";
+  btnBack.className="btn secondary";
+  btnBack.textContent="Volver al menú";
+  btnBack.addEventListener("click", () => {
+    view.classList.remove("active");
+    view.innerHTML="";
+  });
+  footer.appendChild(btnBack);
+  view.appendChild(footer);
+
+  saveState();
+}
+
+/* =========================
+   ACT 1: CLASSIFY
+========================= */
+function renderClassify(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Arrastra cada tarjeta a su categoría y verifica.</p>`;
+
+  const zones = document.createElement("div");
+  zones.className="q";
+  zones.innerHTML = `
+    <h3>Clasificación</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      ${dropZone("z_nat","Fenómeno natural")}
+      ${dropZone("z_hum","Acción humana")}
+      ${dropZone("z_mix","Combinación")}
+    </div>
+  `;
+  wrap.appendChild(zones);
+
+  const cardBox = document.createElement("div");
+  cardBox.className="q";
+  cardBox.innerHTML = `<h3>Tarjetas</h3><div class="dragList" id="cards_${a.id}"></div>`;
+  wrap.appendChild(cardBox);
+
+  // Render cards (restaurar si ya hay colocaciones)
+  const cardsHost = cardBox.querySelector(`#cards_${a.id}`);
+  const placed = prog.answers.placed || {}; // cardIndex -> zoneId
+  cardsHost.innerHTML = "";
+
+  a.cards.forEach((c, idx) => {
+    const el = document.createElement("div");
+    el.className="dragItem";
+    el.draggable = true;
+    el.dataset.cardIndex = String(idx);
+    el.textContent = c.text;
+    cardsHost.appendChild(el);
+  });
+
+  // Allow drop
+  const zoneEls = zones.querySelectorAll("[data-zone]");
+  zoneEls.forEach(z => {
+    z.addEventListener("dragover", (e)=>{e.preventDefault();});
+    z.addEventListener("drop", (e)=>{
+      e.preventDefault();
+      const cardIndex = e.dataTransfer.getData("text/plain");
+      const cardEl = zones.querySelector(`.dragItem[data-card-index="${cardIndex}"]`) || document.querySelector(`.dragItem[data-card-index="${cardIndex}"]`);
+      if(!cardEl) return;
+      z.querySelector(".dragList").appendChild(cardEl);
+      ensureProgress(a.id);
+      state.progress[a.id].answers.placed = state.progress[a.id].answers.placed || {};
+      state.progress[a.id].answers.placed[cardIndex] = z.dataset.zone;
+      saveState();
+    });
+  });
+
+  // dragstart
+  wrap.querySelectorAll(".dragItem").forEach(item=>{
+    item.addEventListener("dragstart",(e)=>{
+      e.dataTransfer.effectAllowed="move";
+      e.dataTransfer.setData("text/plain", item.dataset.cardIndex);
+    });
+  });
+
+  // Restore placements
+  Object.keys(placed).forEach(ci=>{
+    const zoneId = placed[ci];
+    const zone = zones.querySelector(`[data-zone="${zoneId}"] .dragList`);
+    const card = wrap.querySelector(`.dragItem[data-card-index="${ci}"]`);
+    if(zone && card) zone.appendChild(card);
+  });
+
+  // Entrevista breve (para esta actividad)
+  wrap.appendChild(renderInterviewBlock(a.id, a.interviewPrompts));
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnCheat = document.createElement("button");
+  btnCheat.type="button";
+  btnCheat.className="btn secondary";
+  btnCheat.textContent="Dame la respuesta";
+  btnCheat.addEventListener("click", ()=>{
+    // Autocolocar
+    a.cards.forEach((c, idx)=>{
+      const zoneKey = c.answer==="Fenómeno natural" ? "z_nat" : (c.answer==="Acción humana" ? "z_hum" : "z_mix");
+      const zone = zones.querySelector(`[data-zone="${zoneKey}"] .dragList`);
+      const card = wrap.querySelector(`.dragItem[data-card-index="${idx}"]`);
+      if(zone && card) zone.appendChild(card);
+      ensureProgress(a.id);
+      state.progress[a.id].answers.placed = state.progress[a.id].answers.placed || {};
+      state.progress[a.id].answers.placed[String(idx)] = zoneKey;
+    });
+    state.usedCheat[a.id] = true;
+    btnVerify.disabled = true;
+    btnRetry.disabled = false;
+    saveState();
+  });
+
+  const btnRetry = document.createElement("button");
+  btnRetry.type="button";
+  btnRetry.className="btn secondary";
+  btnRetry.textContent="Intentar de nuevo";
+  btnRetry.disabled = !state.usedCheat[a.id];
+  btnRetry.addEventListener("click", ()=>{
+    btnVerify.disabled = false;
+    btnRetry.disabled = true;
+    fb.className="feedback";
+    fb.style.display="none";
+    saveState();
+  });
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Verifico mi respuesta";
+  btnVerify.disabled = !!state.usedCheat[a.id];
+  btnVerify.addEventListener("click", ()=>{
+    const placedNow = {};
+    zones.querySelectorAll("[data-zone]").forEach(z=>{
+      z.querySelectorAll(".dragItem").forEach(card=>{
+        placedNow[card.dataset.cardIndex] = z.dataset.zone;
+      });
+    });
+
+    let correct = 0;
+    a.cards.forEach((c, idx)=>{
+      const expected = c.answer==="Fenómeno natural" ? "z_nat" : (c.answer==="Acción humana" ? "z_hum" : "z_mix");
+      if(placedNow[String(idx)] === expected) correct++;
+    });
+
+    const scorePct = Math.round((correct / a.cards.length)*100);
+
+    ensureProgress(a.id);
+    state.progress[a.id].answers.placed = placedNow;
+
+    markDone(a.id, scorePct, {
+      correct, total:a.cards.length,
+      placed: placedNow,
+      interview: state.progress[a.id].interview || ""
+    });
+
+    fb.className = "feedback show " + (scorePct>=70 ? "ok":"bad");
+    fb.innerHTML = `<div class="kpi">Resultado: ${scorePct}%</div><div style="color:var(--muted);margin-top:4px">${scorePct>=70 ? "Clasificación lograda. Evidencia guardada." : "Revisa tus clasificaciones y vuelve a intentarlo."}</div>`;
+
+    updateHUD();
+    renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnCheat);
+  actions.appendChild(btnRetry);
+  actions.appendChild(btnVerify);
+
+  wrap.appendChild(actions);
+  return wrap;
+}
+
+function dropZone(id, label){
+  return `
+    <div data-zone="${id}" style="border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;background:rgba(255,255,255,.05)">
+      <div style="font-weight:900;margin-bottom:8px">${label}</div>
+      <div class="dragList" style="min-height:120px"></div>
+    </div>
+  `;
+}
+
+/* =========================
+   ACT 2: EVENTS (Mapa/Listado)
+========================= */
+function renderEvents(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+  prog.answers.events = prog.answers.events || [];
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Registra eventos de tu entidad y de México. Puedes escribir “año aproximado”.</p>`;
+
+  const form = document.createElement("div");
+  form.className="q";
+  form.innerHTML = `
+    <h3>Agregar evento</h3>
+    <div class="row">
+      <div style="flex:2; min-width:240px">
+        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Nombre del evento</label>
+        <input type="text" id="ev_name" placeholder="Ej. Inundación en..." />
+      </div>
+      <div style="flex:1; min-width:160px">
+        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Año (aprox.)</label>
+        <input type="text" id="ev_year" placeholder="Ej. 2010 / 2013 aprox." />
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:1; min-width:200px">
+        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Lugar</label>
+        <input type="text" id="ev_place" placeholder="Entidad/municipio o región" />
+      </div>
+      <div style="flex:1; min-width:200px">
+        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Tipo</label>
+        <select id="ev_type">
+          <option>Fenómeno natural</option>
+          <option>Acción humana</option>
+          <option>Combinación</option>
+        </select>
+      </div>
+    </div>
+  `;
+  wrap.appendChild(form);
+
+  const actionsTop = document.createElement("div");
+  actionsTop.className="actions";
+
+  const btnAdd = document.createElement("button");
+  btnAdd.type="button";
+  btnAdd.className="btn";
+  btnAdd.textContent="Agregar";
+  btnAdd.addEventListener("click", ()=>{
+    const name = document.getElementById("ev_name").value.trim();
+    const year = document.getElementById("ev_year").value.trim();
+    const place = document.getElementById("ev_place").value.trim();
+    const type = document.getElementById("ev_type").value;
+
+    if(!name || !place){
+      alert("Escribe al menos el nombre del evento y el lugar.");
+      return;
+    }
+
+    prog.answers.events.push({name, year, place, type});
+    saveState();
+    openActivity(a.id);
+  });
+
+  actionsTop.appendChild(btnAdd);
+  wrap.appendChild(actionsTop);
+
+  const list = document.createElement("div");
+  list.className="q";
+  list.innerHTML = `<h3>Eventos registrados (evidencia)</h3>`;
+  const table = document.createElement("div");
+  table.style.overflow="auto";
+
+  const rows = prog.answers.events.map((e, i)=>`
+    <tr>
+      <td>${escapeHtml(e.name)}</td>
+      <td>${escapeHtml(e.year || "—")}</td>
+      <td>${escapeHtml(e.place)}</td>
+      <td>${escapeHtml(e.type)}</td>
+      <td style="text-align:right">
+        <button data-del="${i}" class="btn secondary" style="padding:6px 10px; border-radius:12px">Eliminar</button>
+      </td>
+    </tr>
+  `).join("");
+
+  table.innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Evento</th><th>Año</th><th>Lugar</th><th>Tipo</th><th></th></tr>
+      </thead>
+      <tbody>${rows || `<tr><td colspan="5" style="color:rgba(255,255,255,.85)">Aún no hay eventos.</td></tr>`}</tbody>
+    </table>
+  `;
+
+  list.appendChild(table);
+  wrap.appendChild(list);
+
+  // Delete
+  list.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const idx = Number(btn.dataset.del);
+      prog.answers.events.splice(idx, 1);
+      saveState();
+      openActivity(a.id);
+    });
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const n = prog.answers.events.length;
+    const ok = n >= 3;
+    const scorePct = ok ? 100 : Math.round((Math.min(n,3)/3)*70);
+
+    markDone(a.id, scorePct, {events: prog.answers.events});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = `<div class="kpi">Resultado: ${scorePct}%</div><div style="color:var(--muted);margin-top:4px">${ok ? "Eventos registrados. Evidencia guardada." : "Registra al menos 3 eventos para completar esta actividad."}</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 3: TIMELINE
+========================= */
+function renderTimeline(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+
+  const eventsFromA2 = state.progress["a2"]?.answers?.events || [];
+  const base = eventsFromA2.length
+    ? eventsFromA2.map(e => `${e.name} (${e.year || "año aprox."})`)
+    : a.seedEvents;
+
+  prog.answers.order = prog.answers.order || shuffle([...base]);
+
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Ordena del más antiguo al más reciente (si no hay año, usa tu mejor estimación).</p>`;
+
+  const list = document.createElement("div");
+  list.className="q";
+  list.innerHTML = `<h3>Línea del tiempo (arrastrar)</h3><div class="dragList" id="tl_${a.id}"></div>`;
+  wrap.appendChild(list);
+
+  const host = list.querySelector(`#tl_${a.id}`);
+  host.innerHTML = "";
+  prog.answers.order.forEach((t)=>{
+    const it = document.createElement("div");
+    it.className="dragItem";
+    it.draggable = true;
+    it.textContent = t;
+    host.appendChild(it);
+  });
+
+  enableSimpleDrag(host, a.id, "order");
+
+  // Detalles por evento
+  const details = document.createElement("div");
+  details.className="q";
+  details.innerHTML = `<h3>Antes • Durante • Después (evidencia)</h3>
+    <div style="color:var(--muted);font-size:12.5px;line-height:1.35">Elige un evento y completa la ficha.</div>
+  `;
+
+  const sel = document.createElement("select");
+  sel.style.marginTop="10px";
+  const opt0 = document.createElement("option");
+  opt0.textContent = "Selecciona un evento...";
+  opt0.value = "";
+  sel.appendChild(opt0);
+  host.querySelectorAll(".dragItem").forEach((it, idx)=>{
+    const op = document.createElement("option");
+    op.value = String(idx);
+    op.textContent = it.textContent;
+    sel.appendChild(op);
+  });
+  details.appendChild(sel);
+
+  const fields = [
+    {k:"quePaso", label:"¿Qué pasó?"},
+    {k:"aQuien", label:"¿A quién afectó?"},
+    {k:"danos", label:"¿Qué daños causó?"},
+    {k:"aprendizajes", label:"Aprendizajes / prevención"}
+  ];
+
+  const fieldWrap = document.createElement("div");
+  fieldWrap.style.marginTop="10px";
+  details.appendChild(fieldWrap);
+
+  function renderFields(){
+    fieldWrap.innerHTML = "";
+    const idx = sel.value;
+    if(idx==="") return;
+
+    const keyBase = `evt_${idx}_`;
+    fields.forEach(f=>{
+      const box = document.createElement("div");
+      box.className="q";
+      box.innerHTML = `<h3>${escapeHtml(f.label)}</h3>`;
+      const ta = document.createElement("textarea");
+      ta.placeholder = "Escribe una respuesta completa...";
+      ta.value = prog.answers[keyBase+f.k] || "";
+      ta.addEventListener("input", ()=>{
+        prog.answers[keyBase+f.k] = ta.value;
+        saveState();
+      });
+      box.appendChild(ta);
+      fieldWrap.appendChild(box);
+    });
+  }
+  sel.addEventListener("change", renderFields);
+  renderFields();
+
+  wrap.appendChild(details);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    // criterio: al menos 1 evento con 2 campos llenos + orden guardado
+    let filledBlocks = 0;
+    for(let i=0;i<prog.answers.order.length;i++){
+      const a1 = (prog.answers[`evt_${i}_quePaso`] || "").trim();
+      const a2 = (prog.answers[`evt_${i}_aprendizajes`] || "").trim();
+      if(a1.length>=12 && a2.length>=12) { filledBlocks++; break; }
+    }
+    const ok = filledBlocks>=1;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {order: prog.answers.order, details: prog.answers});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Resultado: 100%</div><div style="color:var(--muted);margin-top:4px">Línea del tiempo y ficha guardadas.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa al menos un evento con “¿Qué pasó?” y “Aprendizajes” (mínimo 12 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 4: INTERVIEW (Generacional)
+========================= */
+function renderInterview(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Registra el testimonio (puede ser de mamá/papá/abuelos/tíos/vecinos). Este extracto se imprime en el reporte.</p>`;
+
+  const who = document.createElement("div");
+  who.className="q";
+  who.innerHTML = `<h3>Datos de la persona entrevistada</h3>`;
+  const row = document.createElement("div");
+  row.className="row";
+  row.innerHTML = `
+    <div style="flex:1; min-width:220px">
+      <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Nombre</label>
+      <input type="text" id="int_name" placeholder="Nombre (opcional)" />
+    </div>
+    <div style="flex:1; min-width:220px">
+      <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Relación / generación</label>
+      <input type="text" id="int_rel" placeholder="Ej. Abuela / Vecino mayor / Papá" />
+    </div>
+  `;
+  who.appendChild(row);
+  wrap.appendChild(who);
+
+  const qa = document.createElement("div");
+  qa.className="q";
+  qa.innerHTML = `<h3>Preguntas guía (respuestas)</h3>`;
+  a.questions.forEach((q, i)=>{
+    const box = document.createElement("div");
+    box.className="q";
+    box.innerHTML = `<h3>${i+1}. ${escapeHtml(q)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Escribe lo que te dijeron...";
+    ta.value = prog.answers[`q${i+1}`] || "";
+    ta.addEventListener("input", ()=>{
+      prog.answers[`q${i+1}`] = ta.value;
+      saveState();
+      syncInterviewExtract(a.id);
+    });
+    box.appendChild(ta);
+    qa.appendChild(box);
+  });
+  wrap.appendChild(qa);
+
+  // Extracto consolidado (evidencia imprimible)
+  const ex = document.createElement("div");
+  ex.className="q";
+  ex.innerHTML = `<h3>Extracto de entrevista (evidencia imprimible)</h3>
+    <div style="color:var(--muted);font-size:12.5px;line-height:1.35">Aquí se construye automáticamente con tus respuestas. Puedes editarlo.</div>
+  `;
+  const exTa = document.createElement("textarea");
+  exTa.id = `interview_${a.id}`;
+  exTa.placeholder = "Extracto...";
+  exTa.value = prog.interview || "";
+  exTa.addEventListener("input", ()=>{
+    prog.interview = exTa.value;
+    saveState();
+  });
+  ex.appendChild(exTa);
+  wrap.appendChild(ex);
+
+  // Restore who
+  const iName = row.querySelector("#int_name");
+  const iRel  = row.querySelector("#int_rel");
+  iName.value = prog.answers.whoName || "";
+  iRel.value  = prog.answers.whoRel || "";
+  iName.addEventListener("input", ()=>{ prog.answers.whoName = iName.value; saveState(); });
+  iRel.addEventListener("input",  ()=>{ prog.answers.whoRel  = iRel.value;  saveState(); });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const extract = (prog.interview || "").trim();
+    const ok = extract.length >= 80;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      whoName: prog.answers.whoName || "",
+      whoRel: prog.answers.whoRel || "",
+      answers: prog.answers,
+      interview: prog.interview || ""
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Entrevista registrada como evidencia.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">El extracto debe tener al menos 80 caracteres (2–3 ideas completas).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  // Auto-build extract if empty
+  if(!(prog.interview || "").trim()){
+    syncInterviewExtract(a.id);
+  }
+
+  return wrap;
+}
+
+function syncInterviewExtract(activityId){
+  const prog = state.progress[activityId];
+  if(!prog) return;
+
+  const parts = [];
+  const who = [];
+  if((prog.answers.whoRel || "").trim()) who.push(prog.answers.whoRel.trim());
+  if((prog.answers.whoName || "").trim()) who.push(prog.answers.whoName.trim());
+
+  if(who.length) parts.push(`Entrevisté a: ${who.join(" - ")}.`);
+  for(let i=1;i<=5;i++){
+    const t = (prog.answers[`q${i}`] || "").trim();
+    if(t) parts.push(`${i}) ${t}`);
+  }
+  const built = parts.join("\n");
+
+  // Solo auto-rellena si aún no lo editó “a mano”
+  const current = (prog.interview || "").trim();
+  if(!current || current.length < 40){
+    prog.interview = built;
+    saveState();
+    const ta = document.getElementById(`interview_${activityId}`);
+    if(ta) ta.value = built;
+  }
+}
+
+/* =========================
+   ACT 5: CONTRAST
+========================= */
+function renderContrast(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Contrasta lo que dijo tu entrevistado(a) con una ficha informativa.</p>`;
+
+  const info = document.createElement("div");
+  info.className="q";
+  info.innerHTML = `<h3>Ficha informativa (para comparar)</h3>
+    <div style="white-space:pre-wrap;color:var(--muted)">${escapeHtml(a.fichaText)}</div>`;
+  wrap.appendChild(info);
+
+  const intPrev = (state.progress["a4"]?.interview || state.progress["a4"]?.evidence?.interview || "").trim();
+  const intBox = document.createElement("div");
+  intBox.className="q";
+  intBox.innerHTML = `<h3>Extracto de entrevista (del paso 4)</h3>`;
+  const intTa = document.createElement("textarea");
+  intTa.placeholder = "Pega o escribe aquí el extracto de entrevista...";
+  intTa.value = prog.answers.intText || intPrev || "";
+  intTa.addEventListener("input", ()=>{ prog.answers.intText = intTa.value; saveState(); });
+  intBox.appendChild(intTa);
+  wrap.appendChild(intBox);
+
+  const comp = document.createElement("div");
+  comp.className="q";
+  comp.innerHTML = `<h3>Comparación (evidencia)</h3>`;
+  comp.appendChild(makeText("coinc", "Coincidencias (al menos 2 ideas):", prog.answers.coinc || ""));
+  comp.appendChild(makeText("diff", "Diferencias (al menos 1 idea):", prog.answers.diff || ""));
+  comp.appendChild(makeText("concl", "Conclusión: ¿Qué aprendiste para prevenir?", prog.answers.concl || ""));
+  wrap.appendChild(comp);
+
+  function makeText(key, label, value){
+    const box = document.createElement("div");
+    box.className="q";
+    box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.value = value;
+    ta.addEventListener("input", ()=>{ prog.answers[key] = ta.value; saveState(); });
+    box.appendChild(ta);
+    return box;
+  }
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const coinc = (prog.answers.coinc || "").trim();
+    const diff  = (prog.answers.diff || "").trim();
+    const concl = (prog.answers.concl || "").trim();
+
+    const ok = coinc.length>=40 && diff.length>=15 && concl.length>=20;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {answers: prog.answers});
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Contraste registrado como evidencia.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Escribe coincidencias (mín. 40), diferencias (mín. 15) y conclusión (mín. 20 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 6: GUIDE (Producto final)
+========================= */
+function renderGuide(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Elabora tu mini-guía. Esto se imprime como producto final.</p>`;
+
+  const g = document.createElement("div");
+  g.className="q";
+  g.innerHTML = `<h3>Mini-guía comunitaria (evidencia)</h3>`;
+
+  g.appendChild(textField("risk","Riesgos principales en mi comunidad/escuela:", "Ej. inundación, incendio, sismo...", prog.answers.risk));
+  g.appendChild(textField("antes","¿Qué hacer ANTES? (prevención):", "Ej. identificar rutas, plan familiar...", prog.answers.antes));
+  g.appendChild(textField("durante","¿Qué hacer DURANTE?:", "Ej. seguir indicaciones, no regresar por objetos...", prog.answers.durante));
+  g.appendChild(textField("despues","¿Qué hacer DESPUÉS?:", "Ej. revisar daños, pedir apoyo, reportar...", prog.answers.despues));
+
+  // Compromiso
+  const comp = document.createElement("div");
+  comp.className="q";
+  comp.innerHTML = `<h3>Compromiso familiar</h3>`;
+  const compTa = document.createElement("textarea");
+  compTa.placeholder = "Ej. En casa tendremos una mochila de emergencia y practicaremos una ruta...";
+  compTa.value = prog.answers.comp || "";
+  compTa.addEventListener("input", ()=>{ prog.answers.comp = compTa.value; saveState(); });
+  comp.appendChild(compTa);
+  g.appendChild(comp);
+
+  // Autoevaluación
+  const auto = document.createElement("div");
+  auto.className="q";
+  auto.innerHTML = `<h3>Autoevaluación</h3>
+    <div style="color:var(--muted);font-size:12.5px;line-height:1.35">Marca lo que lograste.</div>
+    <div style="margin-top:10px; display:grid; gap:8px">
+      ${check("av1","Investigación de desastres (entidad y país).")}
+      ${check("av2","Entrevista generacional registrada.")}
+      ${check("av3","Comparé testimonio con ficha informativa.")}
+      ${check("av4","Mi guía incluye antes/durante/después y compromiso.")}
+    </div>
+  `;
+  g.appendChild(auto);
+
+  wrap.appendChild(g);
+
+  // Preview
+  const prev = document.createElement("div");
+  prev.className="q";
+  prev.innerHTML = `<h3>Vista previa (producto)</h3><div id="guidePreview" style="white-space:pre-wrap;color:var(--muted)"></div>`;
+  wrap.appendChild(prev);
+
+  function updatePreview(){
+    const txt =
+`GUÍA COMUNITARIA DE PREVENCIÓN
+Riesgos principales:
+- ${prog.answers.risk || "—"}
+
+ANTES:
+- ${prog.answers.antes || "—"}
+
+DURANTE:
+- ${prog.answers.durante || "—"}
+
+DESPUÉS:
+- ${prog.answers.despues || "—"}
+
+COMPROMISO FAMILIAR:
+${prog.answers.comp || "—"}
+`;
+    prev.querySelector("#guidePreview").textContent = txt;
+  }
+  updatePreview();
+
+  // re-render preview on input
+  wrap.querySelectorAll("textarea").forEach(ta=>{
+    ta.addEventListener("input", updatePreview);
+  });
+  wrap.querySelectorAll("input[type='checkbox']").forEach(cb=>{
+    cb.addEventListener("change", ()=>{ saveState(); });
+  });
+
+  // restore checks
+  ["av1","av2","av3","av4"].forEach(k=>{
+    const el = wrap.querySelector(`#${k}`);
+    if(el) el.checked = !!prog.answers[k];
+    if(el) el.addEventListener("change", ()=>{ prog.answers[k] = el.checked; saveState(); });
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Finalizar y guardar";
+  btnVerify.addEventListener("click", ()=>{
+    const req = [
+      (prog.answers.risk||"").trim().length>=10,
+      (prog.answers.antes||"").trim().length>=20,
+      (prog.answers.durante||"").trim().length>=20,
+      (prog.answers.despues||"").trim().length>=20,
+      (prog.answers.comp||"").trim().length>=20
+    ];
+    const ok = req.every(Boolean);
+
+    const scorePct = ok ? 100 : 0;
+    markDone(a.id, scorePct, {answers: prog.answers, preview: prev.querySelector("#guidePreview").textContent});
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Producto final guardado</div><div style="color:var(--muted);margin-top:4px">Tu guía quedó lista para imprimir.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa riesgos (≥10) y cada apartado antes/durante/después/compromiso (≥20 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function textField(key, label, ph, value){
+    const box = document.createElement("div");
+    box.className="q";
+    box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.placeholder = ph;
+    ta.value = value || "";
+    ta.addEventListener("input", ()=>{ prog.answers[key] = ta.value; saveState(); });
+    box.appendChild(ta);
+    return box;
+  }
+
+  function check(id, text){
+    return `<label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+      <input id="${id}" type="checkbox" style="margin-top:2px"/>
+      <span style="color:var(--muted)">${escapeHtml(text)}</span>
+    </label>`;
+  }
+}
+
+/* =========================
+   SHARED: Interview block (Act 1)
+========================= */
+function renderInterviewBlock(activityId, prompts){
+  ensureProgress(activityId);
+  const prog = state.progress[activityId];
+
+  const block = document.createElement("div");
+  block.className="q";
+  block.innerHTML = `<h3>Entrevista breve (extracto de evidencia)</h3>
+    <div style="color:var(--muted);font-size:12.5px;line-height:1.35">Responde 2–3 preguntas y escribe un extracto.</div>
+  `;
+
+  const ul = document.createElement("ul");
+  ul.style.margin="10px 0 8px";
+  ul.style.paddingLeft="18px";
+  (prompts||[]).slice(0,3).forEach(p=>{
+    const li = document.createElement("li");
+    li.style.color="var(--muted)";
+    li.textContent = p;
+    ul.appendChild(li);
+  });
+  block.appendChild(ul);
+
+  const ta = document.createElement("textarea");
+  ta.placeholder = "Escribe aquí tu extracto (ideas clave)...";
+  ta.value = prog.interview || "";
+  ta.addEventListener("input", ()=>{
+    prog.interview = ta.value;
+    saveState();
+  });
+  block.appendChild(ta);
+
+  return block;
+}
+
+/* =========================
+   SIMPLE DRAG (timeline)
+========================= */
+function enableSimpleDrag(container, activityId, key){
+  let dragEl = null;
+
+  container.querySelectorAll(".dragItem").forEach(item => {
+    item.addEventListener("dragstart", (e) => {
+      dragEl = item;
+      e.dataTransfer.effectAllowed = "move";
+    });
+    item.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    });
+    item.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if(!dragEl || dragEl === item) return;
+
+      const nodes = [...container.children];
+      const dragIndex = nodes.indexOf(dragEl);
+      const dropIndex = nodes.indexOf(item);
+
+      if(dragIndex < dropIndex) container.insertBefore(dragEl, item.nextSibling);
+      else container.insertBefore(dragEl, item);
+
+      ensureProgress(activityId);
+      state.progress[activityId].answers[key] = [...container.querySelectorAll(".dragItem")].map(n => n.textContent);
+      saveState();
+    });
+  });
+}
+
+/* =========================
+   PROGRESS / HUD
+========================= */
+function ensureProgress(activityId){
+  if(!state.progress[activityId]){
+    state.progress[activityId] = { done:false, score:0, answers:{}, interview:"", evidence:{} };
+  }
+}
+
+function markDone(activityId, scorePct, evidence){
+  ensureProgress(activityId);
+  state.progress[activityId].score = scorePct;
+  state.progress[activityId].evidence = evidence || {};
+  // criterio de completada: >=70 o producto final/entrevista con 100
+  state.progress[activityId].done = scorePct >= 70;
+  saveState();
+}
+
+function updateHUD(){
+  document.getElementById("studentNameLbl").textContent = state.student.name ? state.student.name : "Sin nombre";
+  document.getElementById("studentGroupLbl").textContent = state.student.group ? state.student.group : "—";
+  document.getElementById("timeLbl").textContent = formatTime(state.elapsedSec);
+
+  const total = DATA.activities.length;
+  let doneCount = 0;
+  let scoreSum = 0;
+  DATA.activities.forEach(a=>{
+    const p = state.progress[a.id];
+    if(p && p.done) doneCount++;
+    scoreSum += (p?.score || 0);
+  });
+
+  const avg = total ? Math.round(scoreSum/total) : 0;
+  document.getElementById("scorePct").textContent = avg;
+
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById("bar").style.width = pct + "%";
+}
+
+function isAllDone(){
+  return DATA.activities.every(a => (state.progress[a.id] && state.progress[a.id].done));
+}
+
+/* =========================
+   TIMER (se detiene al completar)
+========================= */
+function startTimerIfNeeded(){
+  if(!state.startedAt){
+    state.startedAt = Date.now();
+    state.timerRunning = true;
+    saveState();
+  }
+  if(state.timerRunning){
+    tickTimer();
+    window.__odaTimer = window.setInterval(tickTimer, 1000);
+  }
+}
+function tickTimer(){
+  if(!state.timerRunning) return;
+  state.elapsedSec += 1;
+  saveState();
+  updateHUD();
+}
+function stopTimer(){
+  state.timerRunning = false;
+  saveState();
+  if(window.__odaTimer) window.clearInterval(window.__odaTimer);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+function showOverlay(){ document.getElementById("overlay").classList.add("show"); }
+function hideOverlay(){ document.getElementById("overlay").classList.remove("show"); }
+
+/* =========================
+   PRINT REPORT
+========================= */
+function printReport(){
+  const meta = [];
+  meta.push(`<b>Estudiante:</b> ${escapeHtml(state.student.name || "—")}`);
+  meta.push(`<b>Grupo:</b> ${escapeHtml(state.student.group || "—")}`);
+  meta.push(`<b>Fecha:</b> ${new Date().toLocaleDateString("es-MX")}`);
+  meta.push(`<b>Tiempo:</b> ${escapeHtml(formatTime(state.elapsedSec))}`);
+
+  const total = DATA.activities.length;
+  let scoreSum = 0;
+  let doneCount = 0;
+  DATA.activities.forEach(a=>{
+    const p = state.progress[a.id] || {};
+    scoreSum += (p.score || 0);
+    if(p.done) doneCount++;
+  });
+  const avg = total ? Math.round(scoreSum/total) : 0;
+
+  document.getElementById("printMeta").innerHTML = meta.join(" &nbsp;|&nbsp; ");
+  document.getElementById("printResults").innerHTML =
+    `<p><b>Promedio global:</b> ${avg}%</p>
+     <p><b>Actividades completadas:</b> ${doneCount} / ${total}</p>`;
+
+  // Evidencias por actividad
+  const ansWrap = [];
+  DATA.activities.forEach((a, idx)=>{
+    const p = state.progress[a.id] || {};
+    ansWrap.push(`<div class="printQ"><b>${idx+1}. ${escapeHtml(a.title)} (Score: ${p.score ?? 0}%)</b></div>`);
+
+    if(a.type==="classify"){
+      const ev = p.evidence || {};
+      ansWrap.push(`<div class="printQ"><b>• Clasificación</b>Aciertos: ${ev.correct ?? 0}/${ev.total ?? 0}</div>`);
+      if((p.interview||"").trim()){
+        ansWrap.push(`<div class="printQ"><b>• Extracto breve</b>${escapeHtml(p.interview.trim())}</div>`);
+      }
+    }
+
+    if(a.type==="events"){
+      const list = p.evidence?.events || p.answers?.events || [];
+      if(list.length){
+        ansWrap.push(`<div class="printQ"><b>• Eventos registrados</b></div>`);
+        list.forEach(e=>{
+          ansWrap.push(`<div class="printQ">- ${escapeHtml(e.name)} | ${escapeHtml(e.year||"—")} | ${escapeHtml(e.place)} | ${escapeHtml(e.type)}</div>`);
+        });
+      } else {
+        ansWrap.push(`<div class="printQ">Sin eventos registrados.</div>`);
+      }
+    }
+
+    if(a.type==="timeline"){
+      const order = p.evidence?.order || p.answers?.order || [];
+      if(order.length){
+        ansWrap.push(`<div class="printQ"><b>• Orden final</b>${escapeHtml(order.join(" → "))}</div>`);
+      }
+      // muestra un par de campos si existen
+      const det = p.evidence?.details || p.answers || {};
+      const sample = Object.keys(det).filter(k=>k.startsWith("evt_") && /quePaso|aprendizajes/.test(k)).slice(0,4);
+      if(sample.length){
+        ansWrap.push(`<div class="printQ"><b>• Ficha (muestra)</b></div>`);
+        sample.forEach(k=>{
+          ansWrap.push(`<div class="printQ">${escapeHtml(k)}: ${escapeHtml(String(det[k]||""))}</div>`);
+        });
+      }
+    }
+
+    if(a.type==="interview"){
+      const whoName = p.evidence?.whoName || p.answers?.whoName || "";
+      const whoRel  = p.evidence?.whoRel  || p.answers?.whoRel  || "";
+      if(whoName || whoRel){
+        ansWrap.push(`<div class="printQ"><b>• Entrevistado(a)</b>${escapeHtml([whoRel, whoName].filter(Boolean).join(" - "))}</div>`);
+      }
+      const ex = (p.evidence?.interview || p.interview || "").trim();
+      ansWrap.push(`<div class="printQ"><b>• Extracto</b>${escapeHtml(ex || "Sin extracto registrado.")}</div>`);
+    }
+
+    if(a.type==="contrast"){
+      const ev = p.evidence?.answers || p.answers || {};
+      ansWrap.push(`<div class="printQ"><b>• Coincidencias</b>${escapeHtml((ev.coinc||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• Diferencias</b>${escapeHtml((ev.diff||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• Conclusión</b>${escapeHtml((ev.concl||"").trim()||"—")}</div>`);
+    }
+
+    if(a.type==="guide"){
+      const ev = p.evidence?.answers || p.answers || {};
+      ansWrap.push(`<div class="printQ"><b>• Riesgos</b>${escapeHtml((ev.risk||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• ANTES</b>${escapeHtml((ev.antes||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• DURANTE</b>${escapeHtml((ev.durante||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• DESPUÉS</b>${escapeHtml((ev.despues||"").trim()||"—")}</div>`);
+      ansWrap.push(`<div class="printQ"><b>• Compromiso</b>${escapeHtml((ev.comp||"").trim()||"—")}</div>`);
+    }
+
+    ansWrap.push(`<hr>`);
+  });
+
+  document.getElementById("printAnswers").innerHTML = ansWrap.join("");
+
+  // Entrevista consolidada
+  const ex = (state.progress["a4"]?.interview || state.progress["a4"]?.evidence?.interview || "").trim();
+  document.getElementById("printInterview").innerHTML = ex
+    ? `<div class="printQ">${escapeHtml(ex)}</div>`
+    : `<p>Sin entrevista registrada.</p>`;
+
+  window.print();
+}
+
+/* =========================
+   STUDENT / RESET
+========================= */
+function setStudent(){
+  const name = prompt("Nombre del estudiante:", state.student.name || "");
+  if(name === null) return;
+  const group = prompt("Grupo:", state.student.group || "");
+  if(group === null) return;
+
+  state.student.name = (name||"").trim();
+  state.student.group = (group||"").trim();
+  saveState();
+  updateHUD();
+}
+
+function resetAll(){
+  const ok = confirm("¿Seguro que deseas reiniciar TODA la ODA? Se borrarán evidencias y progreso.");
+  if(!ok) return;
+
+  localStorage.removeItem(STORE_KEY);
+  state = {
+    startedAt: null,
+    elapsedSec: 0,
+    timerRunning: false,
+    student: { name:"", group:"" },
+    progress: {},
+    usedCheat: {},
+  };
+
+  renderMenu();
+  updateHUD();
+  startTimerIfNeeded();
+
+  const view = document.getElementById("view");
+  view.classList.remove("active");
+  view.innerHTML = "";
+  hideOverlay();
+}
+
+/* =========================
+   STORAGE
+========================= */
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+/* =========================
+   HELPERS
+========================= */
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec % 60;
+  return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+</script>
+</body>
+</html>

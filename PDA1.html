@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3.º grado · PDA 1 · Desastres en mi localidad</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+  --card:rgba(255,255,255,.15);
+  --panel:rgba(0,0,0,.20);
+  --ink:#ffffff;
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --line:rgba(255,255,255,.16);
+}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+header{
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.h-title{font-weight:bold;font-size:1.05rem}
+.h-sub{opacity:.95;font-size:.95rem;margin-top:2px}
+.pill{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+main{flex:1;display:flex;justify-content:center;padding:18px}
+.card{
+  width:100%;
+  max-width:1180px;
+  background:var(--card);
+  backdrop-filter:blur(6px);
+  border-radius:22px;
+  box-shadow:0 10px 24px rgba(0,0,0,.42);
+  padding:18px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.title{margin:0;font-size:1.55rem;font-weight:bold}
+.meta{margin:6px 0 0 0;line-height:1.35;opacity:.98}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.btn{
+  background:var(--btn);
+  color:#1b5e20;
+  border:none;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.btn:hover{background:var(--btn2)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{
+  background:rgba(0,0,0,.18);
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 340px 1fr;
+  gap:14px;
+}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.nav{
+  background:var(--panel);
+  border-radius:18px;
+  padding:14px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.nav h3{margin:0 0 10px 0}
+.step{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.15s;
+}
+.step:hover{transform:translateY(-1px);background:rgba(255,255,255,.06)}
+.step.active{background:rgba(255,255,255,.12)}
+.badge{
+  width:28px;height:28px;border-radius:10px;
+  background:rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;
+}
+.step small{opacity:.95;display:block;margin-top:2px;line-height:1.25}
+.step .right{margin-left:auto;opacity:.9}
+.panel{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  padding:16px;
+  min-height:520px;
+}
+
+.kicker{font-style:italic;opacity:.95;margin:0 0 6px 0}
+.h2{margin:0 0 12px 0;font-size:1.25rem}
+.note{
+  background:rgba(0,0,0,.18);
+  border-radius:14px;
+  padding:12px;
+  margin:10px 0 14px 0;
+  line-height:1.35;
+}
+.help{font-size:.92rem;opacity:.95;margin-top:8px;line-height:1.35}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+
+.field{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:12px;
+  margin-top:10px;
+}
+label{display:block;margin-bottom:6px;font-weight:bold}
+input[type="text"], textarea, select{
+  width:100%;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  padding:10px 10px;
+  outline:none;
+}
+textarea{min-height:110px;resize:vertical}
+select option{ color:#000 !important; background:#fff !important; }
+
+/* ===== Actividad 2 (Mapa 5x5) ===== */
+.mapWrap{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:12px;
+}
+@media(max-width:980px){.mapWrap{grid-template-columns:1fr}}
+.mapBox{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:12px;
+}
+.mapGrid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:10px;
+  margin-top:10px;
+}
+.cell{
+  aspect-ratio:1/1;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  position:relative;
+  font-size:1.7rem;
+  user-select:none;
+}
+.cell.center{
+  cursor:default;
+  background:rgba(0,0,0,.20);
+}
+.cell.selected{
+  outline:3px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.16);
+}
+.tag{
+  position:absolute;
+  bottom:6px; left:8px;
+  font-size:.72rem;
+  background:rgba(0,0,0,.22);
+  padding:3px 7px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  opacity:.92;
+}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+  font-size:.92rem;
+  opacity:.95;
+}
+.legend span{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.12);
+  padding:6px 10px;
+  border-radius:999px;
+}
+
+/* Resultados */
+.result{
+  border-radius:16px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(0,0,0,.18);
+}
+.scorebig{font-size:2rem;font-weight:bold;margin:6px 0}
+
+/* Overlay */
+.overlay{
+  position:fixed;inset:0;
+  display:none;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);
+  z-index:50;
+}
+.overlay .box{
+  width:min(720px, 92vw);
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.overlay h2{margin:0 0 8px 0}
+.overlay p{margin:0;opacity:.95}
+
+/* Marca de agua y firma */
+.brand-left{
+  position:fixed;left:14px;bottom:14px;
+  z-index:5;pointer-events:none;
+}
+.brand-left img{
+  width:95px;height:auto;border-radius:10px;opacity:.35;
+}
+.brand-right{
+  position:fixed;right:14px;bottom:14px;
+  z-index:6;text-align:right;pointer-events:none;
+}
+.brand-right img{width:180px;height:auto;display:block;margin-left:auto;}
+.brand-right .auth{margin-top:4px;font-size:.92rem;}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="h-title">3.º grado · PDA 1</div>
+    <div class="h-sub">Desastres en la localidad/entidad · mapas · relación con fenómenos naturales · empatía y solidaridad</div>
+  </div>
+
+  <div class="pill" aria-live="polite">
+    <strong>Tiempo:</strong> <span id="time">00:00</span>
+    <span style="opacity:.6">|</span>
+    <strong>Aciertos:</strong> <span id="scorePct">0%</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="top">
+      <div>
+        <h1 class="title">“Investigo para comprender y ayudar”</h1>
+        <p class="meta"><b>PDA:</b> Indaga en fuentes orales, bibliográficas, hemerográficas, y en medios digitales desastres ocurridos en la localidad o en la entidad; los localiza en mapas, los relaciona con fenómenos naturales, y muestra empatía y solidaridad con las personas afectadas.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btnInicio">Volver al inicio</button>
+        <button class="btn btn-ghost" id="btnReiniciar">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <aside class="nav" aria-label="Menú de actividades">
+        <h3>Actividades (PDA 1)</h3>
+
+        <div class="step active" data-step="1" tabindex="0" role="button">
+          <div class="badge">1</div>
+          <div>
+            <b>¿Qué pasó aquí?</b>
+            <small>Elige el tipo de fuente y registra un dato.</small>
+          </div>
+          <div class="right" id="mark1">○</div>
+        </div>
+
+        <div class="step" data-step="2" tabindex="0" role="button">
+          <div class="badge">2</div>
+          <div>
+            <b>Ubico en el mapa</b>
+            <small>Selecciona un desastre en el mapa 5×5.</small>
+          </div>
+          <div class="right" id="mark2">○</div>
+        </div>
+
+        <div class="step" data-step="3" tabindex="0" role="button">
+          <div class="badge">3</div>
+          <div>
+            <b>¿Por qué ocurrió?</b>
+            <small>Relaciona desastre y fenómeno.</small>
+          </div>
+          <div class="right" id="mark3">○</div>
+        </div>
+
+        <hr />
+        <button class="btn" id="btnResultados" style="width:100%">Ver resultados</button>
+
+        <p class="help">
+          Nota: Si presionas “Dame la respuesta”, se desactiva “Verifico mi respuesta” hasta reiniciar esa actividad.
+        </p>
+      </aside>
+
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="box">
+    <h2>¡Completaste la ODA!</h2>
+    <p>Revisa tus resultados y vuelve al inicio cuando estés listo.</p>
+  </div>
+</div>
+
+<div class="brand-left"><img src="imagenes/escudo.jpg" alt="Escudo institucional" /></div>
+<div class="brand-right">
+  <img src="imagenes/firma.png" alt="Firma" />
+  <div class="auth">Autor: El Ruso</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  
+  // ===== Aleatoriedad (anti-memoria) =====
+  function getOrder(key, n){
+    state.data.__shuffles = state.data.__shuffles || {};
+    const cur = state.data.__shuffles[key];
+    if(!cur || cur.length !== n){
+      const arr = Array.from({length:n}, (_,i)=>i);
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.data.__shuffles[key] = arr;
+    }
+    return state.data.__shuffles[key];
+  }
+  function clearOrder(key){
+    state.data.__shuffles = state.data.__shuffles || {};
+    delete state.data.__shuffles[key];
+  }
+  function applySelectOrder(selectId, key){
+    const sel = document.getElementById(selectId);
+    if(!sel) return;
+    const first = sel.options[0]; // "Selecciona..."
+    const opts = Array.from(sel.options).slice(1);
+    const ord = getOrder(key, opts.length);
+    // rebuild
+    sel.innerHTML = "";
+    sel.appendChild(first);
+    ord.forEach(i=> sel.appendChild(opts[i]));
+  }
+const KEY = "ODA_prevencion_pda1_3ro_v1";
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+  const state = {
+    startedAt: Date.now(),
+    timerId: null,
+    step: 1,
+    points: {1:0,2:0,3:0},
+    lockedVerify: {1:false,2:false,3:false},
+    done: {1:false,2:false,3:false},
+    data: {
+      act1: { fuente:"", lugar:"", dato:"", empatia:"" },
+      act2: { selectedKey:"", nombre:"", fecha:"" },
+      act3: { desastre:"", fenomeno:"", accion:"" }
+    }
+  };
+
+  // ---------- Persistencia ----------
+  function getElapsedSeconds(){
+    return Math.max(0, Math.floor((Date.now() - state.startedAt)/1000));
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        startedAt: state.startedAt,
+        step: state.step,
+        points: state.points,
+        lockedVerify: state.lockedVerify,
+        done: state.done,
+        data: state.data,
+        elapsed: getElapsedSeconds()
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      if(!obj) return;
+      state.startedAt = Date.now() - (obj.elapsed||0)*1000;
+      state.step = obj.step || 1;
+      state.points = obj.points || state.points;
+      state.lockedVerify = obj.lockedVerify || state.lockedVerify;
+      state.done = obj.done || state.done;
+      state.data = obj.data || state.data;
+    
+      state.data.__shuffles = state.data.__shuffles || {};
+}catch(e){}
+  }
+  function clearAll(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  // ---------- Reloj ----------
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function renderTime(){
+    const s = getElapsedSeconds();
+    const mm = Math.floor(s/60), ss = s%60;
+    $("#time").textContent = pad(mm)+":"+pad(ss);
+  }
+  function startTimer(){
+    if(state.timerId) return;
+    state.timerId = setInterval(()=>{ renderTime(); if(isAllDone()) stopTimer(); save(); }, 1000);
+  }
+  function stopTimer(){
+    if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  }
+
+  // ---------- Score ----------
+  function totalPoints(){ return state.points[1]+state.points[2]+state.points[3]; }
+  function renderScore(){
+    const pct = Math.round((totalPoints()/3)*100);
+    $("#scorePct").textContent = pct + "%";
+  }
+  function markDoneUI(){
+    for(let i=1;i<=3;i++) $("#mark"+i).textContent = state.done[i] ? "●" : "○";
+  }
+  function isAllDone(){ return state.done[1] && state.done[2] && state.done[3]; }
+  function maybeComplete(){
+    if(isAllDone()){
+      const ov = $("#overlay");
+      ov.style.display = "flex";
+      stopTimer();
+      setTimeout(()=>{ ov.style.display = "none"; }, 5000);
+    }
+  }
+
+  // ---------- Navegación ----------
+  function setActiveStep(n){
+    state.step = n;
+    $$(".step").forEach(el=>el.classList.toggle("active", Number(el.dataset.step)===n));
+    renderPanel();
+    save();
+  }
+  $$(".step").forEach(el=>{
+    el.addEventListener("click", ()=> setActiveStep(Number(el.dataset.step)));
+    el.addEventListener("keydown", (e)=>{
+      if(e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        setActiveStep(Number(el.dataset.step));
+      }
+    });
+  });
+
+  $("#btnInicio").addEventListener("click", ()=>{ window.location.href="index.html"; });
+  $("#btnReiniciar").addEventListener("click", ()=>{
+    if(confirm("¿Seguro que quieres reiniciar TODAS las actividades de este PDA?")){
+      clearAll();
+      window.location.reload();
+    }
+  });
+  $("#btnResultados").addEventListener("click", ()=>{
+    state.step = 9;
+    $$(".step").forEach(el=>el.classList.remove("active"));
+    renderPanel(true);
+    save();
+  });
+
+  // ============================================================
+  // ACT 1 — ¿Qué pasó aquí?
+  // ============================================================
+  function panelAct1(){
+    const locked = state.lockedVerify[1];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 1</p>
+      <h2 class="h2">¿Qué pasó aquí?</h2>
+      <div class="note">
+        Elige el <b>tipo de fuente</b> con la que investigaste un desastre (ej. entrevista, periódico, libro, internet)
+        y registra un dato que hayas encontrado. Luego escribe una acción solidaria.
+      </div>
+
+      <div class="field">
+        <label>1) Tipo de fuente</label>
+        <select id="fuente">
+          <option value="">Selecciona…</option>
+          <option value="Oral (entrevista)">Oral (entrevista)</option>
+          <option value="Bibliográfica (libro)">Bibliográfica (libro)</option>
+          <option value="Hemerográfica (periódico/revista)">Hemerográfica (periódico/revista)</option>
+          <option value="Digital (internet/video)">Digital (internet/video)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>2) Lugar (localidad o entidad)</label>
+        <input type="text" id="lugar" placeholder="Ej. mi comunidad, Pesquería, Nuevo León..." />
+      </div>
+
+      <div class="field">
+        <label>3) Dato encontrado (¿qué ocurrió?)</label>
+        <textarea id="dato" placeholder="Ej. Hubo una inundación que afectó casas..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>4) Empatía y solidaridad: ¿cómo podemos ayudar?</label>
+        <textarea id="empatia" placeholder="Ej. donar agua, compartir información correcta, ayudar a limpiar..."></textarea>
+      </div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="v1" ${locked?"disabled":""}>Verifico mi respuesta</button>
+        <button class="btn btn-ghost" id="a1">Dame la respuesta</button>
+        <button class="btn btn-ghost" id="x1">Reiniciar actividad</button>
+      </div>
+
+      <div id="fb1" class="help"></div>
+    `;
+
+    applySelectOrder("fuente","pda1_act1_fuente");
+
+    $("#fuente").value = state.data.act1.fuente || "";
+    $("#lugar").value = state.data.act1.lugar || "";
+    $("#dato").value = state.data.act1.dato || "";
+    $("#empatia").value = state.data.act1.empatia || "";
+
+    $("#fuente").addEventListener("change", ()=>{ state.data.act1.fuente = $("#fuente").value; save(); });
+    $("#lugar").addEventListener("input", ()=>{ state.data.act1.lugar = $("#lugar").value; save(); });
+    $("#dato").addEventListener("input", ()=>{ state.data.act1.dato = $("#dato").value; save(); });
+    $("#empatia").addEventListener("input", ()=>{ state.data.act1.empatia = $("#empatia").value; save(); });
+
+    $("#v1").addEventListener("click", ()=>{
+      const okFuente = $("#fuente").value.trim().length > 0;
+      const okLugar = $("#lugar").value.trim().length >= 3;
+      const okDato = $("#dato").value.trim().length >= 20;
+      const okEmp = $("#empatia").value.trim().length >= 20;
+      const ok = okFuente && okLugar && okDato && okEmp;
+
+      state.points[1] = ok ? 1 : 0;
+      state.done[1] = ok;
+
+      const faltas = [];
+      if(!okFuente) faltas.push("elige un tipo de fuente");
+      if(!okLugar) faltas.push("escribe el lugar");
+      if(!okDato) faltas.push("describe qué ocurrió (más completo)");
+      if(!okEmp) faltas.push("escribe una acción solidaria (más completo)");
+
+      $("#fb1").textContent = ok
+        ? "Muy bien: registraste la fuente, el lugar, lo ocurrido y una acción solidaria."
+        : "Falta algo: " + faltas.join(", ") + ".";
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a1").addEventListener("click", ()=>{
+      $("#fuente").value = "Hemerográfica (periódico/revista)";
+      $("#lugar").value = "Mi localidad";
+      $("#dato").value = "Se presentó una inundación fuerte que afectó calles y algunas casas; varias familias necesitaron apoyo.";
+      $("#empatia").value = "Podemos ayudar juntando agua y alimentos, compartiendo información correcta y apoyando a limpiar con seguridad.";
+
+      state.data.act1.fuente = $("#fuente").value;
+      state.data.act1.lugar = $("#lugar").value;
+      state.data.act1.dato = $("#dato").value;
+      state.data.act1.empatia = $("#empatia").value;
+
+      state.lockedVerify[1] = true;
+      $("#v1").disabled = true;
+      $("#fb1").textContent = "Ejemplo mostrado. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+    });
+
+    $("#x1").addEventListener("click", ()=>{
+      state.lockedVerify[1] = false;
+      state.points[1] = 0;
+      state.done[1] = false;
+      state.data.act1 = { fuente:"", lugar:"", dato:"", empatia:"" };
+      renderScore(); markDoneUI(); save();
+      setActiveStep(1);
+    });
+  }
+
+  // ============================================================
+  // ACT 2 — Ubico en el mapa (5x5)
+  // ============================================================
+  const MAP = [
+    {key:"Huracán", emo:"🌀"},
+    {key:"Sismo", emo:"🌎"},
+    {key:"Tsunami", emo:"🌊"},
+    {key:"Deslave", emo:"⛰️"},
+    {key:"Inundación torrencial", emo:"🌧️"},
+    {key:"Crecida de río", emo:"🏞️"},
+    {key:"Incendio forestal", emo:"🔥"},
+    {key:"Incendio", emo:"🚒"},
+    {key:"Incendio urbano", emo:"🏙️🔥"},
+    {key:"Tormenta eléctrica", emo:"⛈️"},
+    {key:"Sequía", emo:"☀️"},
+    {key:"Granizada", emo:"🌨️"},
+    {key:"Erosión", emo:"🌿"},
+    {key:"Avalancha", emo:"🏔️"},
+    {key:"Ola de calor", emo:"🥵"},
+    {key:"Frente frío", emo:"🥶"},
+    {key:"Derrumbe", emo:"🪨"},
+    {key:"Contaminación", emo:"🏭"},
+    {key:"Viento fuerte", emo:"💨"},
+    {key:"Tormenta", emo:"🌩️"},
+    {key:"Incendio (campo)", emo:"🌾🔥"},
+    {key:"Helada", emo:"❄️"},
+    {key:"Alud", emo:"🏔️❄️"},
+    {key:"Erupción", emo:"🌋"}
+  ];
+
+  function panelAct2(){
+    const locked = state.lockedVerify[2];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 2</p>
+      <h2 class="h2">Ubico en el mapa (5×5)</h2>
+      <div class="note">
+        En el mapa, la <b>Casa</b> está al centro. Da clic en un recuadro con un desastre natural y responde:
+        <b>nombre del desastre</b> y <b>fecha</b> (puede ser aproximada).
+      </div>
+
+      <div class="mapWrap">
+        <div class="mapBox">
+          <b>Mapa 5×5</b>
+          <div class="help">Da clic en un desastre para seleccionarlo (la casa no se selecciona).</div>
+          <div class="mapGrid" id="grid"></div>
+          <div class="legend" id="legend"></div>
+          <div class="help">Consejo: puedes usar un mapa real de tu entidad en clase, y aquí practicar la idea de localizar.</div>
+        </div>
+
+        <div class="mapBox">
+          <b>Mis respuestas</b>
+
+          <div class="field" style="margin-top:10px">
+            <label>Desastre seleccionado</label>
+            <input type="text" id="sel" placeholder="Selecciona un recuadro del mapa" disabled />
+          </div>
+
+          <div class="field">
+            <label>1) Nombre del desastre</label>
+            <input type="text" id="nombre" placeholder="Ej. Inundación torrencial" />
+          </div>
+
+          <div class="field">
+            <label>2) Fecha (día/mes/año o solo año)</label>
+            <input type="text" id="fecha" placeholder="Ej. 2024 o 15/09/2024" />
+          </div>
+
+          <div class="actions" style="justify-content:flex-start;margin-top:12px">
+            <button class="btn" id="v2" ${locked?"disabled":""}>Verifico mi respuesta</button>
+            <button class="btn btn-ghost" id="a2">Dame la respuesta</button>
+            <button class="btn btn-ghost" id="x2">Reiniciar actividad</button>
+          </div>
+
+          <div id="fb2" class="help"></div>
+        </div>
+      </div>
+    `;
+
+    const grid = $("#grid");
+    const legend = $("#legend");
+    grid.innerHTML = "";
+    legend.innerHTML = "";
+
+    // build legend (mini)
+    const shown = ["Huracán","Sismo","Tsunami","Deslave","Inundación torrencial","Crecida de río","Incendio forestal","Avalancha"];
+    shown.forEach(k=>{
+      const it = MAP.find(x=>x.key===k);
+      if(!it) return;
+      const s = document.createElement("span");
+      s.textContent = it.emo + " " + it.key;
+      legend.appendChild(s);
+    });
+
+    // build cells
+    const centerIndex = 12; // 0..24
+    const cells = [];
+    for(let i=0;i<25;i++){
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      if(i===centerIndex){
+        cell.classList.add("center");
+        cell.textContent = "🏠";
+        const tag = document.createElement("div"); tag.className="tag"; tag.textContent="Casa";
+        cell.appendChild(tag);
+      }else{
+        const ord = getOrder("pda1_act2_map", MAP.length);
+        const MAPS = ord.map(k=>MAP[k]);
+        const it = MAPS[i<12?i:i-1]; // skip one element for center
+        cell.dataset.key = it.key;
+        cell.textContent = it.emo;
+        const tag = document.createElement("div"); tag.className="tag"; tag.textContent="Desastre";
+        cell.appendChild(tag);
+
+        cell.addEventListener("click", ()=>{
+          state.data.act2.selectedKey = it.key;
+          $("#sel").value = it.key;
+          // if nombre is empty, prefill
+          if(!$("#nombre").value.trim()) $("#nombre").value = it.key;
+          save();
+          renderSelection();
+        });
+      }
+      grid.appendChild(cell);
+      cells.push(cell);
+    }
+
+    function renderSelection(){
+      cells.forEach(c=>{
+        const k = c.dataset.key || "";
+        const isSel = k && (k === state.data.act2.selectedKey);
+        c.classList.toggle("selected", isSel);
+      });
+    }
+
+    $("#sel").value = state.data.act2.selectedKey || "";
+    $("#nombre").value = state.data.act2.nombre || "";
+    $("#fecha").value = state.data.act2.fecha || "";
+    renderSelection();
+
+    $("#nombre").addEventListener("input", ()=>{ state.data.act2.nombre = $("#nombre").value; save(); });
+    $("#fecha").addEventListener("input", ()=>{ state.data.act2.fecha = $("#fecha").value; save(); });
+
+    $("#v2").addEventListener("click", ()=>{
+      const hasPick = (state.data.act2.selectedKey || "").trim().length > 0;
+      const nomOk = $("#nombre").value.trim().length >= 3;
+      const fecOk = $("#fecha").value.trim().length >= 2;
+      const ok = hasPick && nomOk && fecOk;
+
+      state.points[2] = ok ? 1 : 0;
+      state.done[2] = ok;
+
+      const faltas = [];
+      if(!hasPick) faltas.push("selecciona un recuadro del mapa");
+      if(!nomOk) faltas.push("escribe el nombre");
+      if(!fecOk) faltas.push("escribe la fecha");
+
+      $("#fb2").textContent = ok
+        ? "Correcto: seleccionaste un desastre y registraste nombre y fecha."
+        : "Falta algo: " + faltas.join(", ") + ".";
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a2").addEventListener("click", ()=>{
+      state.data.act2.selectedKey = "Inundación torrencial";
+      state.data.act2.nombre = "Inundación torrencial";
+      state.data.act2.fecha = "2024";
+      $("#sel").value = state.data.act2.selectedKey;
+      $("#nombre").value = state.data.act2.nombre;
+      $("#fecha").value = state.data.act2.fecha;
+
+      state.lockedVerify[2] = true;
+      $("#v2").disabled = true;
+      $("#fb2").textContent = "Ejemplo mostrado. Para verificar, reinicia la actividad y responde con tu investigación.";
+      save();
+      renderSelection();
+    });
+
+    $("#x2").addEventListener("click", ()=>{
+      state.lockedVerify[2] = false;
+      state.points[2] = 0;
+      state.done[2] = false;
+      state.data.act2 = { selectedKey:"", nombre:"", fecha:"" };
+      renderScore(); markDoneUI(); save();
+      setActiveStep(2);
+    });
+  }
+
+  // ============================================================
+  // ACT 3 — ¿Por qué ocurrió? (Relación desastre-fenómeno)
+  // ============================================================
+  const DESASTRES = [
+    "Inundación torrencial",
+    "Crecida de río",
+    "Incendio forestal",
+    "Incendio urbano",
+    "Deslave",
+    "Avalancha",
+    "Sismo",
+    "Huracán"
+  ];
+  const FENOMENOS = [
+    "Lluvias intensas",
+    "Río crecido por lluvias",
+    "Viento fuerte y sequía",
+    "Falla eléctrica o descuido humano",
+    "Ladera inestable + lluvia",
+    "Nieve/hielo + pendiente",
+    "Movimiento de placas",
+    "Vientos y lluvias de ciclón"
+  ];
+
+  const ANSWERS = {
+    "Inundación torrencial":"Lluvias intensas",
+    "Crecida de río":"Río crecido por lluvias",
+    "Incendio forestal":"Viento fuerte y sequía",
+    "Incendio urbano":"Falla eléctrica o descuido humano",
+    "Deslave":"Ladera inestable + lluvia",
+    "Avalancha":"Nieve/hielo + pendiente",
+    "Sismo":"Movimiento de placas",
+    "Huracán":"Vientos y lluvias de ciclón"
+  };
+
+  function panelAct3(){
+    const locked = state.lockedVerify[3];
+
+    const desOrder = getOrder("pda1_act3_des", DESASTRES.length);
+    const fenOrder = getOrder("pda1_act3_fen", FENOMENOS.length);
+    const DES_SHUFFLED = desOrder.map(i=>DESASTRES[i]);
+    const FEN_SHUFFLED = fenOrder.map(i=>FENOMENOS[i]);
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 3</p>
+      <h2 class="h2">¿Por qué ocurrió?</h2>
+      <div class="note">
+        Relaciona un <b>desastre</b> con el <b>fenómeno natural (o acción humana)</b> que lo puede provocar.
+        Luego escribe una acción para prevenir o cuidarse.
+      </div>
+
+      <div class="field">
+        <label>1) Elijo un desastre</label>
+        <select id="des">
+          <option value="">Selecciona…</option>
+          ${DES_SHUFFLED.map(d=>`<option value="${d}">${d}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>2) ¿Con qué se relaciona?</label>
+        <select id="fen">
+          <option value="">Selecciona…</option>
+          ${FEN_SHUFFLED.map(f=>`<option value="${f}">${f}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>3) Acción de prevención o autocuidado</label>
+        <textarea id="acc" placeholder="Ej. no cruzar el río crecido, seguir indicaciones, preparar mochila..."></textarea>
+      </div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="v3" ${locked?"disabled":""}>Verifico mi respuesta</button>
+        <button class="btn btn-ghost" id="a3">Dame la respuesta</button>
+        <button class="btn btn-ghost" id="x3">Reiniciar actividad</button>
+      </div>
+
+      <div id="fb3" class="help"></div>
+    `;
+
+    $("#des").value = state.data.act3.desastre || "";
+    $("#fen").value = state.data.act3.fenomeno || "";
+    $("#acc").value = state.data.act3.accion || "";
+
+    $("#des").addEventListener("change", ()=>{ state.data.act3.desastre = $("#des").value; save(); });
+    $("#fen").addEventListener("change", ()=>{ state.data.act3.fenomeno = $("#fen").value; save(); });
+    $("#acc").addEventListener("input", ()=>{ state.data.act3.accion = $("#acc").value; save(); });
+
+    $("#v3").addEventListener("click", ()=>{
+      const d = $("#des").value.trim();
+      const f = $("#fen").value.trim();
+      const a = $("#acc").value.trim();
+
+      const pickOk = d.length>0 && f.length>0;
+      const matchOk = pickOk && (ANSWERS[d] === f);
+      const textOk = a.length >= 20;
+
+      const ok = matchOk && textOk;
+
+      state.points[3] = ok ? 1 : 0;
+      state.done[3] = ok;
+
+      const faltas = [];
+      if(!pickOk) faltas.push("elige desastre y fenómeno");
+      if(pickOk && !matchOk) faltas.push("relación correcta (desastre-fenómeno)");
+      if(!textOk) faltas.push("escribe una acción (más completa)");
+
+      $("#fb3").textContent = ok
+        ? "Excelente: relacionaste correctamente y escribiste una acción de prevención."
+        : "Falta algo: " + faltas.join(", ") + ".";
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a3").addEventListener("click", ()=>{
+      $("#des").value = "Crecida de río";
+      $("#fen").value = "Río crecido por lluvias";
+      $("#acc").value = "No cruzar el río crecido, avisar a un adulto y seguir rutas seguras hacia una zona alta.";
+
+      state.data.act3.desastre = $("#des").value;
+      state.data.act3.fenomeno = $("#fen").value;
+      state.data.act3.accion = $("#acc").value;
+
+      state.lockedVerify[3] = true;
+      $("#v3").disabled = true;
+      $("#fb3").textContent = "Ejemplo mostrado. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+    });
+
+    $("#x3").addEventListener("click", ()=>{
+      state.lockedVerify[3] = false;
+      state.points[3] = 0;
+      state.done[3] = false;
+      state.data.act3 = { desastre:"", fenomeno:"", accion:"" };
+      renderScore(); markDoneUI(); save();
+      setActiveStep(3);
+    });
+  }
+
+  // ============================================================
+  // RESULTADOS
+  // ============================================================
+  function panelResults(){
+    const pct = Math.round((totalPoints()/3)*100);
+    const s = getElapsedSeconds();
+    const mm = Math.floor(s/60), ss = s%60;
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Resultados</p>
+      <h2 class="h2">Tu avance en el PDA 1</h2>
+      <div class="result">
+        <div><b>Tiempo total:</b> ${pad(mm)}:${pad(ss)}</div>
+        <div class="scorebig">${pct}%</div>
+        <div><b>Actividades completas:</b> ${Object.values(state.done).filter(Boolean).length} / 3</div>
+      </div>
+
+      <div class="note" style="margin-top:12px">
+        Si alguna actividad quedó pendiente, regresa y completa lo que falta.
+      </div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="go1">Ir a Actividad 1</button>
+        <button class="btn" id="go2">Ir a Actividad 2</button>
+        <button class="btn" id="go3">Ir a Actividad 3</button>
+      </div>
+    `;
+
+    $("#go1").addEventListener("click", ()=> setActiveStep(1));
+    $("#go2").addEventListener("click", ()=> setActiveStep(2));
+    $("#go3").addEventListener("click", ()=> setActiveStep(3));
+  }
+
+  function renderPanel(forceResults=false){
+    renderScore();
+    markDoneUI();
+    if(forceResults || state.step===9){ panelResults(); return; }
+
+    if(state.step===1) panelAct1();
+    else if(state.step===2) panelAct2();
+    else if(state.step===3) panelAct3();
+    else panelAct1();
+  }
+
+  // Init
+  load();
+  startTimer();
+  renderTime();
+  renderScore();
+  markDoneUI();
+  setActiveStep(state.step || 1);
+
+})();
+</script>
+</body>
+</html>

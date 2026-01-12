@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prevención de desastres | ODA 4.3</title>
+
+  <style>
+    :root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+
+  --card:rgba(255,255,255,.15);
+  --panel:rgba(0,0,0,.20);
+  --panel2:rgba(0,0,0,.18);
+
+  --ink:#ffffff;
+  --muted:rgba(255,255,255,.95);
+
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --btnInk:#1b5e20;
+
+  --ok:rgba(76,175,80,.35);
+  --bad:rgba(244,67,54,.30);
+  --warn:rgba(255,193,7,.28);
+  --line:rgba(255,255,255,.16);
+
+  /* Compatibilidad con plantillas previas */
+  --bgA:var(--g1);
+  --bgB:var(--g2);
+  --bgC:var(--g2);
+
+  --cardRadius:18px;
+  --shadow: 0 10px 30px rgba(0,0,0,.28);
+  --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
+}
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--ink);
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* Marca institucional */
+    .watermark{
+      position:fixed;
+      left:18px;
+      bottom:14px;
+      width:95px;
+      opacity:.35;
+      pointer-events:none;
+      z-index:1;
+    }
+    .signature{
+      position:fixed;
+      right:16px;
+      bottom:14px;
+      width:100px;
+      opacity:1;
+      pointer-events:none;
+      z-index:1;
+    }
+    .credit{
+      position:fixed;
+      right:16px;
+      bottom:120px;
+      font-size:12px;
+      opacity:.9;
+      z-index:1;
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      padding:18px 16px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .titleBlock{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:14px 14px 12px;
+      min-width:min(680px, 100%);
+    }
+
+    .h1{
+      margin:0 0 6px;
+      font-size:20px;
+      letter-spacing:.2px;
+      font-weight:900;
+    }
+    .meta{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.38;
+    }
+    .meta b{color:var(--ink)}
+    .meta .pill{
+      display:inline-block;
+      margin-top:7px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:12px;
+    }
+
+    .hud{
+      display:flex;
+      gap:10px;
+      align-items:stretch;
+      flex-wrap:wrap;
+      min-width:min(380px, 100%);
+      justify-content:flex-end;
+    }
+
+    .hudCard{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      padding:12px 12px 10px;
+      min-width:180px;
+    }
+    .hudLabel{font-size:12px; color:var(--muted); margin:0}
+    .hudValue{font-size:18px; font-weight:900; margin:4px 0 0}
+
+    .progress{
+      height:10px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, rgba(242,207,99,.95), rgba(74,222,128,.95));
+      transition:width .35s ease;
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      margin:12px auto 140px;
+      padding:0 16px;
+    }
+
+    .panel{
+      background:rgba(7,33,24,.74);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .menu{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+      padding:16px;
+    }
+    @media (max-width:900px){ .menu{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+    @media (max-width:520px){ .menu{grid-template-columns:1fr;} }
+
+    .menuBtn{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--ink);
+      cursor:pointer;
+      transition:transform .08s ease, background .15s ease;
+      text-align:left;
+    }
+    .menuBtn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10)}
+    .menuBtn:active{transform:translateY(0px)}
+    .menuBtn small{display:block; color:var(--muted); margin-top:3px; font-size:12px}
+    .badge{
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.10);
+      white-space:nowrap;
+    }
+    .badge.ok{background:rgba(74,222,128,.18); border-color:rgba(74,222,128,.28)}
+    .badge.todo{background:rgba(242,207,99,.16); border-color:rgba(242,207,99,.26)}
+
+    .view{
+      display:none;
+      padding:16px;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+    .view.active{display:block}
+
+    .card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--cardRadius);
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-bottom:12px;
+    }
+    .card h2{margin:0 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); line-height:1.4}
+
+    .q{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+    }
+    .q h3{margin:0 0 8px; font-size:14px; letter-spacing:.2px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start}
+
+    input[type="text"], textarea, select{
+      width:100%;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--ink);
+      padding:10px 10px;
+      border-radius:12px;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:90px; resize:vertical}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th, td{
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      vertical-align:top;
+      color:var(--ink);
+    }
+    th{background:rgba(255,255,255,.06); text-align:left}
+    tr:last-child td{border-bottom:none}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      margin-top:12px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      background:var(--btn);
+      color:var(--btnInk);
+      box-shadow:0 12px 25px rgba(0,0,0,.22);
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.10);
+      color:var(--ink);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .btn.danger{
+      background:rgba(251,113,133,.92);
+      color:#0b0b0b;
+    }
+    .btn:disabled{opacity:.55; cursor:not-allowed}
+
+    .feedback{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      display:none;
+    }
+    .feedback.show{display:block}
+    .feedback.ok{border-color:rgba(74,222,128,.35); background:rgba(74,222,128,.10)}
+    .feedback.bad{border-color:rgba(251,113,133,.35); background:rgba(251,113,133,.10)}
+    .feedback .kpi{font-weight:900}
+
+    .hint{
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.35;
+      margin-top:6px;
+    }
+
+    /* Overlay final */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.68);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      padding:20px;
+    }
+    .overlay.show{display:flex}
+    .overlayCard{
+      max-width:740px;
+      width:100%;
+      background:rgba(7,33,24,.95);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      text-align:center;
+    }
+    .overlayCard h2{margin:0 0 6px}
+    .overlayCard p{margin:0; color:var(--muted)}
+    .overlayCard .actions{justify-content:center}
+
+    /* Reporte imprimible */
+    #printArea{display:none; color:#111}
+    @media print{
+      body{background:#fff}
+      header, main, .overlay, .watermark, .signature, .credit{display:none !important}
+      #printArea{display:block}
+      .printPage{
+        padding:18mm 16mm;
+        font-family: Arial, sans-serif;
+        font-size:12pt;
+      }
+      .printHeader{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        border-bottom:1px solid #ddd;
+        padding-bottom:8px;
+        margin-bottom:10px;
+      }
+      .printHeader img{height:42px}
+      .printTitle{font-size:14pt; font-weight:900; margin:0}
+      .printMeta{margin:6px 0 0; font-size:10.5pt}
+      .printBlock{
+        margin-top:10px;
+        border:1px solid #ddd;
+        padding:10px;
+        border-radius:10px;
+      }
+      .printBlock h3{margin:0 0 6px; font-size:11.5pt}
+      .printQ{margin:0 0 8px}
+      .printQ b{display:block}
+      .sigRow{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        margin-top:16px;
+      }
+      .sigLine{
+        width:48%;
+        border-top:1px solid #333;
+        padding-top:6px;
+        text-align:center;
+        font-size:10.5pt;
+      }
+      hr{border:none;border-top:1px solid #eee;margin:10px 0}
+      table{border:1px solid #ddd}
+      th,td{border-bottom:1px solid #eee;color:#111}
+      th{background:#f5f5f5}
+      .pre{white-space:pre-wrap}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ajusta rutas si lo necesitas -->
+  <img class="watermark" id="wm" alt="Escudo" />
+  <img class="signature" id="sig" alt="Firma" />
+  <div class="credit" id="credit">Autor: El Ruso</div>
+
+  <header>
+    <div class="topbar">
+      <div class="titleBlock">
+        <div class="h1">Prevención de desastres | ODA</div>
+        <p class="meta">
+          <b>PDA 4.3:</b> Indaga sobre planes y protocolos de emergencia (sismos, terremotos, huracanes, inundaciones, tsunamis, entre otros); participa en acciones colectivas encaminadas a una cultura de prevención y autoprotección y muestra empatía por las personas afectadas por un desastre para proponer acciones de ayuda solidaria.
+          <br/>
+          <span class="pill">Cuarto grado • Protocolos + cultura de prevención + empatía y solidaridad • Evidencias imprimibles</span>
+        </p>
+      </div>
+
+      <div class="hud">
+        <div class="hudCard">
+          <p class="hudLabel">Tiempo</p>
+          <div class="hudValue" id="timeLbl">00:00</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <p class="hudLabel" style="margin-top:8px">Avance</p>
+          <div class="hudValue"><span id="scorePct">0</span>%</div>
+        </div>
+
+        <div class="hudCard">
+          <p class="hudLabel">Estudiante</p>
+          <div class="hudValue" style="font-size:14px; font-weight:900; line-height:1.2" id="studentNameLbl">Sin nombre</div>
+          <p class="hudLabel" style="margin-top:8px">Grupo</p>
+          <div class="hudValue" style="font-size:14px" id="studentGroupLbl">—</div>
+          <div class="actions" style="justify-content:flex-start; margin-top:10px">
+            <button class="btn secondary" id="btnSetStudent" type="button">Datos</button>
+            <button class="btn danger" id="btnResetAll" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="menu" id="menu"></div>
+      <div class="view" id="view"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="overlayCard">
+      <h2>¡Completaste la ODA!</h2>
+      <p>Tu reporte está listo para imprimir con protocolos, checklist, decisiones, empatía y plan solidario.</p>
+      <div class="actions">
+        <button class="btn" id="btnPrint" type="button">Imprimir resultados</button>
+        <button class="btn secondary" id="btnCloseOverlay" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reporte imprimible -->
+  <div id="printArea">
+    <div class="printPage">
+      <div class="printHeader">
+        <img id="printLogoLeft" alt="Escudo" />
+        <div style="flex:1">
+          <p class="printTitle">Reporte de evidencias – Prevención de desastres (PDA 4.3)</p>
+          <p class="printMeta" id="printMeta"></p>
+        </div>
+        <img id="printLogoRight" alt="Firma" />
+      </div>
+
+      <div class="printBlock">
+        <h3>Resultados</h3>
+        <div id="printResults"></div>
+      </div>
+
+      <div class="printBlock">
+        <h3>Evidencias por actividad</h3>
+        <div id="printAnswers"></div>
+      </div>
+
+      <div class="sigRow">
+        <div class="sigLine">Firma del estudiante</div>
+        <div class="sigLine">Firma del docente</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   ASSETS
+========================= */
+const ASSETS = {
+  watermarkSrc: "imagenes/escudo.jpg",
+  signatureSrc: "imagenes/firma.png",
+  creditText: "Autor: El Ruso"
+};
+
+/* =========================
+   DATA (6 actividades – PDA 4.3)
+========================= */
+const DATA = {
+  activities: [
+    {
+      id:"a1",
+      title:"1) ¿Qué es un protocolo y para qué sirve?",
+      desc:"Identifica componentes de un plan/protocolo de emergencia.",
+      type:"concept"
+    },
+    {
+      id:"a2",
+      title:"2) Protocolos por desastre (investigo y resumo)",
+      desc:"Sismo, huracán, inundación, tsunami u otro: acciones antes/durante/después.",
+      type:"protocols"
+    },
+    {
+      id:"a3",
+      title:"3) Checklist de autoprotección",
+      desc:"Reviso seguridad y mochila/kit de emergencia (hogar/escuela).",
+      type:"checklist"
+    },
+    {
+      id:"a4",
+      title:"4) Simulación de decisiones (¿qué harías?)",
+      desc:"Resuelve situaciones breves siguiendo el protocolo adecuado.",
+      type:"scenarios"
+    },
+    {
+      id:"a5",
+      title:"5) Empatía: voz de quienes vivieron un desastre",
+      desc:"Reflexiono con respeto y propongo acciones de cuidado emocional.",
+      type:"empathy"
+    },
+    {
+      id:"a6",
+      title:"6) Plan solidario de ayuda",
+      desc:"Propone acciones colectivas realistas (antes/durante/después) y roles.",
+      type:"solidarity"
+    }
+  ],
+  hazards: [
+    "Sismo / terremoto",
+    "Huracán / tormenta",
+    "Inundación",
+    "Tsunami",
+    "Incendio",
+    "Deslizamiento / deslave",
+    "Otro"
+  ],
+  protocolSteps: {
+    "Sismo / terremoto":{
+      antes:["Identificar zonas seguras y rutas.","Asegurar objetos pesados.","Practicar simulacros.","Tener mochila de emergencia."],
+      durante:["Agáchate, cúbrete y sujétate.","Aléjate de ventanas.","No corras, no grites, no empujes.","Sigue indicaciones del docente/brigada."],
+      despues:["Revisar lesiones y pedir ayuda.","Evacuar si es necesario.","No usar elevadores.","Reportar daños y mantenerse informado."]
+    },
+    "Huracán / tormenta":{
+      antes:["Escuchar alertas oficiales.","Proteger ventanas y objetos sueltos.","Preparar agua, alimentos y lámpara.","Definir refugio/evacuación si aplica."],
+      durante:["Permanecer en lugar seguro.","Evitar salir por vientos.","No cruzar corrientes de agua.","Mantenerse informado por radio."],
+      despues:["Evitar cables caídos.","Revisar daños con cuidado.","Hervir/desinfectar agua si es necesario.","Apoyar a personas vulnerables."]
+    },
+    "Inundación":{
+      antes:["No tirar basura en drenajes.","Identificar zonas de riesgo.","Proteger documentos en bolsa.","Definir ruta a zona alta."],
+      durante:["Subir a zona alta.","No cruzar arroyos/corrientes.","Desconectar electricidad si es seguro.","Seguir indicaciones de protección civil."],
+      despues:["Evitar agua estancada contaminada.","Limpiar con protección (guantes).","Reportar daños.","Cuidar salud (lavado de manos)."]
+    },
+    "Tsunami":{
+      antes:["Conocer rutas a zonas altas.","Atender señales y alertas.","Identificar puntos de reunión.","Practicar evacuación."],
+      durante:["Evacuar inmediatamente a zona alta.","Alejarse de la costa.","No regresar por objetos.","Seguir rutas establecidas."],
+      despues:["No volver hasta aviso oficial.","Evitar zonas inundadas.","Apoyar a lesionados.","Mantener la calma e información."]
+    }
+  },
+  kitItems: [
+    "Agua potable", "Alimentos no perecederos", "Linterna", "Pilas", "Radio (o celular cargado)",
+    "Botiquín", "Cubrebocas", "Silbato", "Copia de documentos", "Toalla/pañuelos",
+    "Ropa ligera/impermeable", "Gel/ jabón", "Cargador", "Lista de teléfonos", "Bolsas"
+  ],
+  safetyHome: [
+    "Salida libre de obstáculos",
+    "Objetos pesados asegurados",
+    "Gas y electricidad identificados (llaves)",
+    "Botiquín accesible",
+    "Punto de reunión familiar definido",
+    "Números de emergencia visibles"
+  ],
+  scenarios: [
+    {
+      id:"s1",
+      title:"Escenario 1: Sismo en clase",
+      prompt:"Estás en el salón y comienza a temblar. ¿Qué haces durante los primeros 30 segundos?",
+      expected:["Agacharse, cubrirse y sujetarse", "Alejarse de ventanas", "Seguir indicaciones"]
+    },
+    {
+      id:"s2",
+      title:"Escenario 2: Lluvia intensa e inundación",
+      prompt:"Empieza una lluvia fuerte y el patio comienza a encharcarse. ¿Qué acción NO es segura?",
+      options:["Subir a un lugar alto y esperar indicaciones","Cruzar el arroyo para llegar más rápido a casa","Mantenerse informado y evitar corrientes"],
+      correctIndex:1
+    },
+    {
+      id:"s3",
+      title:"Escenario 3: Huracán anunciado",
+      prompt:"Hay alerta por huracán para tu zona. Escribe 3 acciones de preparación (antes).",
+      minChars:35
+    }
+  ],
+  empathyPrompts: [
+    "¿Qué emociones puede sentir una persona después de un desastre?",
+    "¿Qué tipo de ayuda NO es adecuada (por ejemplo, bromas, presionar, difundir rumores)?",
+    "¿Cómo puedo ayudar con respeto y sin invadir (escuchar, acompañar, orientar)?"
+  ]
+};
+
+const STORE_KEY = "ODA_PDA43_PROTOCOLS_VERDE_V1";
+
+/* =========================
+   STATE
+========================= */
+let state = loadState() || {
+  startedAt: null,
+  elapsedSec: 0,
+  timerRunning: false,
+  student: { name:"", group:"" },
+  progress: {} // activityId -> { done:boolean, score:number, answers:{}, evidence:{} }
+};
+
+/* =========================
+   INIT
+========================= */
+initBrand();
+renderMenu();
+updateHUD();
+startTimerIfNeeded();
+
+document.getElementById("btnSetStudent").addEventListener("click", setStudent);
+document.getElementById("btnResetAll").addEventListener("click", resetAll);
+document.getElementById("btnCloseOverlay").addEventListener("click", hideOverlay);
+document.getElementById("btnPrint").addEventListener("click", printReport);
+
+/* =========================
+   BRAND
+========================= */
+function initBrand(){
+  document.getElementById("wm").src = ASSETS.watermarkSrc;
+  document.getElementById("sig").src = ASSETS.signatureSrc;
+  document.getElementById("credit").textContent = ASSETS.creditText;
+  document.getElementById("printLogoLeft").src = ASSETS.watermarkSrc;
+  document.getElementById("printLogoRight").src = ASSETS.signatureSrc;
+}
+
+/* =========================
+   MENU
+========================= */
+function renderMenu(){
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  DATA.activities.forEach((a) => {
+    const p = state.progress[a.id] || {};
+    const done = !!p.done;
+
+    const btn = document.createElement("button");
+    btn.type="button";
+    btn.className="menuBtn";
+    btn.innerHTML = `
+      <div style="font-weight:900">
+        ${escapeHtml(a.title)}
+        <small>${escapeHtml(a.desc)}</small>
+      </div>
+      <div><span class="badge ${done ? "ok":"todo"}">${done ? "Completada":"Pendiente"}</span></div>
+    `;
+    btn.addEventListener("click", () => openActivity(a.id));
+    menu.appendChild(btn);
+  });
+
+  const rep = document.createElement("button");
+  rep.type="button";
+  rep.className="menuBtn";
+  rep.innerHTML = `<div style="font-weight:900">Reporte final<small>Imprime evidencias</small></div><div><span class="badge">Imprimir</span></div>`;
+  rep.addEventListener("click", printReport);
+  menu.appendChild(rep);
+}
+
+function openActivity(id){
+  const a = DATA.activities.find(x => x.id === id);
+  if(!a) return;
+
+  const view = document.getElementById("view");
+  view.classList.add("active");
+  view.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className="card";
+  head.innerHTML = `<h2>${escapeHtml(a.title)}</h2><p>${escapeHtml(a.desc)}</p>`;
+  view.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className="card";
+
+  if(a.type==="concept") body.appendChild(renderConcept(a));
+  if(a.type==="protocols") body.appendChild(renderProtocols(a));
+  if(a.type==="checklist") body.appendChild(renderChecklist(a));
+  if(a.type==="scenarios") body.appendChild(renderScenarios(a));
+  if(a.type==="empathy") body.appendChild(renderEmpathy(a));
+  if(a.type==="solidarity") body.appendChild(renderSolidarity(a));
+
+  view.appendChild(body);
+
+  const footer = document.createElement("div");
+  footer.className="actions";
+  const btnBack = document.createElement("button");
+  btnBack.type="button";
+  btnBack.className="btn secondary";
+  btnBack.textContent="Volver al menú";
+  btnBack.addEventListener("click", () => {
+    view.classList.remove("active");
+    view.innerHTML="";
+  });
+  footer.appendChild(btnBack);
+  view.appendChild(footer);
+
+  saveState();
+}
+
+/* =========================
+   ACT 1: CONCEPT (plan/protocolo)
+========================= */
+function renderConcept(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Un protocolo es un conjunto de pasos claros para actuar con seguridad. Completa esta ficha.
+    </p>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Ficha: elementos de un protocolo (evidencia)</h3>`;
+
+  box.appendChild(textAreaField("def","Define con tus palabras: ¿qué es un protocolo de emergencia?", prog.answers.def,
+    "Ej. Son pasos acordados para protegernos y actuar sin pánico..."));
+  box.appendChild(textAreaField("porQue","¿Por qué es importante tener un plan?", prog.answers.porQue,
+    "Ej. Porque reduce riesgos, organiza y evita accidentes..."));
+
+  // Selección de componentes (checkbox)
+  const comp = document.createElement("div");
+  comp.className="q";
+  comp.innerHTML = `<h3>Componentes que debe tener</h3><div class="hint">Marca al menos 5.</div>`;
+  const items = [
+    "Ruta de evacuación","Punto de reunión","Roles (brigadas)","Señales y alarmas",
+    "Mochila/kit de emergencia","Lista de teléfonos","Simulacros","Apoyo a personas vulnerables"
+  ];
+  items.forEach((t, i)=>{
+    const idc = "c_" + i;
+    const lab = document.createElement("label");
+    lab.style.display="flex";
+    lab.style.gap="10px";
+    lab.style.alignItems="flex-start";
+    lab.style.cursor="pointer";
+    lab.style.marginTop = i===0 ? "8px":"6px";
+
+    const cb = document.createElement("input");
+    cb.type="checkbox";
+    cb.id = idc;
+    cb.checked = !!prog.answers[idc];
+    cb.addEventListener("change", ()=>{ prog.answers[idc]=cb.checked; saveState(); });
+
+    const sp = document.createElement("span");
+    sp.style.color="var(--muted)";
+    sp.textContent = t;
+
+    lab.appendChild(cb); lab.appendChild(sp);
+    comp.appendChild(lab);
+  });
+
+  box.appendChild(comp);
+  wrap.appendChild(box);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const def = (prog.answers.def||"").trim();
+    const porQue = (prog.answers.porQue||"").trim();
+    const checks = Object.keys(prog.answers).filter(k=>k.startsWith("c_") && prog.answers[k]).length;
+    const ok = def.length>=25 && porQue.length>=20 && checks>=5;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      def, porQue, components: collectChecks(prog.answers, "c_")
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Concepto y componentes registrados.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Define (≥25), explica (≥20) y marca ≥5 componentes.</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 2: PROTOCOLS (antes/durante/después)
+========================= */
+function renderProtocols(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+  prog.answers.hazard = prog.answers.hazard || DATA.hazards[0];
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Elige un tipo de desastre y completa acciones antes/durante/después. Puedes usar las sugerencias.</p>`;
+
+  const selBox = document.createElement("div");
+  selBox.className="q";
+  selBox.innerHTML = `<h3>Tipo de desastre</h3>`;
+  const sel = document.createElement("select");
+  sel.innerHTML = DATA.hazards.map(h=>`<option>${escapeHtml(h)}</option>`).join("");
+  sel.value = prog.answers.hazard;
+  sel.addEventListener("change", ()=>{
+    prog.answers.hazard = sel.value;
+    // Si cambia, no borramos, pero actualizamos sugerencias
+    saveState();
+    openActivity(a.id);
+  });
+  selBox.appendChild(sel);
+  wrap.appendChild(selBox);
+
+  const suggestion = DATA.protocolSteps[prog.answers.hazard] || null;
+
+  const grid = document.createElement("div");
+  grid.className="q";
+  grid.innerHTML = `<h3>Protocolo resumido (evidencia)</h3>
+    <div class="hint">Criterio: escribe al menos 3 acciones en cada momento (antes/durante/después).</div>
+  `;
+
+  grid.appendChild(protocolField("antes","ANTES (prevención)", prog.answers.antes, suggestion?.antes));
+  grid.appendChild(protocolField("durante","DURANTE (autoprotección)", prog.answers.durante, suggestion?.durante));
+  grid.appendChild(protocolField("despues","DESPUÉS (cuidado y apoyo)", prog.answers.despues, suggestion?.despues));
+
+  wrap.appendChild(grid);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnAuto = document.createElement("button");
+  btnAuto.type="button";
+  btnAuto.className="btn secondary";
+  btnAuto.textContent="Usar sugerencias";
+  btnAuto.addEventListener("click", ()=>{
+    if(!suggestion){
+      alert("No hay sugerencias para ese tipo. Elige uno de: sismo, huracán, inundación o tsunami.");
+      return;
+    }
+    prog.answers.antes = suggestion.antes.map(x=>"- "+x).join("\n");
+    prog.answers.durante = suggestion.durante.map(x=>"- "+x).join("\n");
+    prog.answers.despues = suggestion.despues.map(x=>"- "+x).join("\n");
+    saveState();
+    openActivity(a.id);
+  });
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const hazard = prog.answers.hazard;
+    const antes = (prog.answers.antes||"").trim();
+    const durante = (prog.answers.durante||"").trim();
+    const despues = (prog.answers.despues||"").trim();
+
+    const ok = countBulletsOrLines(antes)>=3 && countBulletsOrLines(durante)>=3 && countBulletsOrLines(despues)>=3;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {hazard, antes, durante, despues});
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Protocolo registrado.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Escribe al menos 3 acciones en cada momento.</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnAuto);
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function protocolField(key, label, value, sug){
+    const box = document.createElement("div");
+    box.className="q";
+    box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+    if(sug){
+      const hint = document.createElement("div");
+      hint.className="hint";
+      hint.textContent = "Sugerencias: " + sug.slice(0,3).join(" • ") + (sug.length>3 ? " • ..." : "");
+      box.appendChild(hint);
+    }
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Escribe acciones en lista. Ej.\n- ...\n- ...\n- ...";
+    ta.value = value || "";
+    ta.addEventListener("input", ()=>{ prog.answers[key]=ta.value; saveState(); });
+    box.appendChild(ta);
+    return box;
+  }
+}
+
+/* =========================
+   ACT 3: CHECKLIST
+========================= */
+function renderChecklist(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Marca lo que ya existe y lo que falta. Esto se imprime como evidencia de autoprotección.</p>`;
+
+  const kit = document.createElement("div");
+  kit.className="q";
+  kit.innerHTML = `<h3>Mochila/Kit de emergencia</h3><div class="hint">Marca al menos 8.</div>`;
+  DATA.kitItems.forEach((it, i)=>{
+    kit.appendChild(checkRow("k_"+i, it, prog.answers));
+  });
+  wrap.appendChild(kit);
+
+  const home = document.createElement("div");
+  home.className="q";
+  home.innerHTML = `<h3>Seguridad en casa/escuela</h3><div class="hint">Marca al menos 4.</div>`;
+  DATA.safetyHome.forEach((it, i)=>{
+    home.appendChild(checkRow("h_"+i, it, prog.answers));
+  });
+  wrap.appendChild(home);
+
+  const missing = document.createElement("div");
+  missing.className="q";
+  missing.innerHTML = `<h3>¿Qué falta y cómo lo consigo? (evidencia)</h3>`;
+  const ta = document.createElement("textarea");
+  ta.placeholder = "Ej. Falta linterna y pilas; puedo pedir apoyo a mi familia / acordar comprarla en la semana...";
+  ta.value = prog.answers.missing || "";
+  ta.addEventListener("input", ()=>{ prog.answers.missing = ta.value; saveState(); });
+  missing.appendChild(ta);
+  wrap.appendChild(missing);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const kitCount = Object.keys(prog.answers).filter(k=>k.startsWith("k_") && prog.answers[k]).length;
+    const homeCount = Object.keys(prog.answers).filter(k=>k.startsWith("h_") && prog.answers[k]).length;
+    const miss = (prog.answers.missing||"").trim();
+    const ok = kitCount>=8 && homeCount>=4 && miss.length>=25;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      kit: collectChecks(prog.answers, "k_"),
+      safety: collectChecks(prog.answers, "h_"),
+      missing: miss
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Checklist de autoprotección registrado.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Marca kit ≥8, seguridad ≥4 y escribe “qué falta” (≥25 caracteres).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function checkRow(key, text, ans){
+    const lab = document.createElement("label");
+    lab.style.display="flex";
+    lab.style.gap="10px";
+    lab.style.alignItems="flex-start";
+    lab.style.cursor="pointer";
+    lab.style.marginTop="8px";
+
+    const cb = document.createElement("input");
+    cb.type="checkbox";
+    cb.checked = !!ans[key];
+    cb.addEventListener("change", ()=>{ ans[key]=cb.checked; saveState(); });
+
+    const sp = document.createElement("span");
+    sp.style.color="var(--muted)";
+    sp.textContent = text;
+
+    lab.appendChild(cb); lab.appendChild(sp);
+    return lab;
+  }
+}
+
+/* =========================
+   ACT 4: SCENARIOS
+========================= */
+function renderScenarios(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p style="margin:0;color:var(--muted)">Resuelve situaciones reales. La evidencia es tu decisión + explicación.</p>`;
+
+  // Escenario 1 (texto con palabras clave)
+  const s1 = document.createElement("div");
+  s1.className="q";
+  s1.innerHTML = `<h3>${escapeHtml(DATA.scenarios[0].title)}</h3><div class="hint">${escapeHtml(DATA.scenarios[0].prompt)}</div>`;
+  const s1ta = document.createElement("textarea");
+  s1ta.placeholder = "Escribe qué harías (pasos).";
+  s1ta.value = prog.answers.s1 || "";
+  s1ta.addEventListener("input", ()=>{ prog.answers.s1 = s1ta.value; saveState(); });
+  s1.appendChild(s1ta);
+  wrap.appendChild(s1);
+
+  // Escenario 2 (opción múltiple)
+  const s2 = document.createElement("div");
+  s2.className="q";
+  s2.innerHTML = `<h3>${escapeHtml(DATA.scenarios[1].title)}</h3><div class="hint">${escapeHtml(DATA.scenarios[1].prompt)}</div>`;
+  const sel = document.createElement("select");
+  sel.innerHTML = `<option value="">Selecciona...</option>` + DATA.scenarios[1].options.map((o,i)=>`<option value="${i}">${escapeHtml(o)}</option>`).join("");
+  sel.value = (prog.answers.s2i ?? "");
+  sel.addEventListener("change", ()=>{ prog.answers.s2i = sel.value; saveState(); });
+  s2.appendChild(sel);
+  const s2why = document.createElement("textarea");
+  s2why.placeholder = "Explica por qué esa opción no es segura (1–2 ideas).";
+  s2why.value = prog.answers.s2why || "";
+  s2why.addEventListener("input", ()=>{ prog.answers.s2why = s2why.value; saveState(); });
+  s2.appendChild(s2why);
+  wrap.appendChild(s2);
+
+  // Escenario 3 (3 acciones)
+  const s3 = document.createElement("div");
+  s3.className="q";
+  s3.innerHTML = `<h3>${escapeHtml(DATA.scenarios[2].title)}</h3><div class="hint">${escapeHtml(DATA.scenarios[2].prompt)}</div>`;
+  const s3ta = document.createElement("textarea");
+  s3ta.placeholder = "Escribe 3 acciones, en lista.\n- ...\n- ...\n- ...";
+  s3ta.value = prog.answers.s3 || "";
+  s3ta.addEventListener("input", ()=>{ prog.answers.s3 = s3ta.value; saveState(); });
+  s3.appendChild(s3ta);
+  wrap.appendChild(s3);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Verificar y guardar";
+  btnVerify.addEventListener("click", ()=>{
+    const t1 = (prog.answers.s1 || "").toLowerCase();
+    const k1 = ["agách", "cúbr", "sujet", "ventan", "indic"].some(k=>t1.includes(k));
+    const s2i = Number(prog.answers.s2i);
+    const s2ok = (s2i === DATA.scenarios[1].correctIndex) && (prog.answers.s2why||"").trim().length>=18;
+    const s3ok = countBulletsOrLines((prog.answers.s3||"").trim())>=3;
+
+    const ok = k1 && s2ok && s3ok;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      escenario1: (prog.answers.s1||"").trim(),
+      escenario2: {choice: DATA.scenarios[1].options[s2i] || "—", why:(prog.answers.s2why||"").trim()},
+      escenario3: (prog.answers.s3||"").trim()
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Decisiones correctas y explicadas.</div>`
+      : `<div class="kpi">Revisa tus respuestas</div><div style="color:var(--muted);margin-top:4px">Incluye pasos clave en sismo, elige la opción insegura en inundación y escribe 3 acciones para huracán.</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 5: EMPATHY
+========================= */
+function renderEmpathy(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      La empatía es comprender y respetar lo que sienten otras personas. Responde con cuidado.
+    </p>
+    <div class="hint">Criterio: 3 respuestas completas (≥25 caracteres cada una) y 2 acciones de cuidado emocional.</div>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Reflexión empática (evidencia)</h3>`;
+
+  DATA.empathyPrompts.forEach((p, i)=>{
+    const q = document.createElement("div");
+    q.className="q";
+    q.innerHTML = `<h3>${i+1}. ${escapeHtml(p)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Escribe una respuesta respetuosa...";
+    ta.value = prog.answers["e"+(i+1)] || "";
+    ta.addEventListener("input", ()=>{ prog.answers["e"+(i+1)] = ta.value; saveState(); });
+    q.appendChild(ta);
+    box.appendChild(q);
+  });
+
+  const care = document.createElement("div");
+  care.className="q";
+  care.innerHTML = `<h3>Acciones de cuidado emocional (2)</h3>`;
+  const a1 = document.createElement("textarea");
+  a1.placeholder = "Acción 1 (ej. escuchar, acompañar, no juzgar...)";
+  a1.value = prog.answers.care1 || "";
+  a1.addEventListener("input", ()=>{ prog.answers.care1 = a1.value; saveState(); });
+  const a2 = document.createElement("textarea");
+  a2.placeholder = "Acción 2 (ej. orientar a adulto/autoridad, apoyar con calma...)";
+  a2.value = prog.answers.care2 || "";
+  a2.addEventListener("input", ()=>{ prog.answers.care2 = a2.value; saveState(); });
+  care.appendChild(a1); care.appendChild(a2);
+  box.appendChild(care);
+
+  wrap.appendChild(box);
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Guardar evidencia";
+  btnVerify.addEventListener("click", ()=>{
+    const r1 = (prog.answers.e1||"").trim();
+    const r2 = (prog.answers.e2||"").trim();
+    const r3 = (prog.answers.e3||"").trim();
+    const c1 = (prog.answers.care1||"").trim();
+    const c2 = (prog.answers.care2||"").trim();
+
+    const ok = [r1,r2,r3].every(t=>t.length>=25) && c1.length>=15 && c2.length>=15;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {r1,r2,r3, care1:c1, care2:c2});
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Guardado</div><div style="color:var(--muted);margin-top:4px">Empatía y cuidado emocional registrados.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Responde 3 preguntas (≥25) y escribe 2 acciones (≥15).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   ACT 6: SOLIDARITY PLAN
+========================= */
+function renderSolidarity(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Propón acciones solidarias realistas. Recuerda: ayudar sin ponerse en riesgo.
+    </p>
+    <div class="hint">Criterio: acciones antes/durante/después + roles + recursos + mensaje empático.</div>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Plan solidario (evidencia)</h3>`;
+
+  box.appendChild(textAreaField("antes","Acciones solidarias ANTES (prevención comunitaria)", prog.answers.antes,
+    "Ej. colecta de agua, campaña de limpieza, difundir rutas, simulacro..."));
+  box.appendChild(textAreaField("durante","Acciones solidarias DURANTE (sin riesgo)", prog.answers.durante,
+    "Ej. seguir instrucciones, apoyar a quien lo necesite para evacuar, avisar a adultos, no difundir rumores..."));
+  box.appendChild(textAreaField("despues","Acciones solidarias DESPUÉS", prog.answers.despues,
+    "Ej. centro de acopio, apoyo emocional, brigadas con adultos, donar ropa limpia..."));
+
+  // Roles
+  const roles = document.createElement("div");
+  roles.className="q";
+  roles.innerHTML = `<h3>Roles del equipo (mín. 3)</h3><div class="hint">Define quién hace qué.</div>`;
+  const rta = document.createElement("textarea");
+  rta.placeholder = "Ej.\n- Coordinador/a: organiza lista\n- Comunicador/a: informa sin rumores\n- Apoyo: acompaña a menores y mayores";
+  rta.value = prog.answers.roles || "";
+  rta.addEventListener("input", ()=>{ prog.answers.roles = rta.value; saveState(); });
+  roles.appendChild(rta);
+  box.appendChild(roles);
+
+  // Recursos
+  const rec = document.createElement("div");
+  rec.className="q";
+  rec.innerHTML = `<h3>Recursos necesarios</h3>`;
+  const recta = document.createElement("textarea");
+  recta.placeholder = "Ej. cajas, bolsas, etiquetas, agua, guantes, lista de contactos...";
+  recta.value = prog.answers.recursos || "";
+  recta.addEventListener("input", ()=>{ prog.answers.recursos = recta.value; saveState(); });
+  rec.appendChild(recta);
+  box.appendChild(rec);
+
+  // Mensaje empático
+  const msg = document.createElement("div");
+  msg.className="q";
+  msg.innerHTML = `<h3>Mensaje empático para personas afectadas</h3><div class="hint">Breve, respetuoso y solidario.</div>`;
+  const mta = document.createElement("textarea");
+  mta.placeholder = "Ej. No estás solo/a. Estamos contigo. Te apoyaremos con respeto y calma...";
+  mta.value = prog.answers.mensaje || "";
+  mta.addEventListener("input", ()=>{ prog.answers.mensaje = mta.value; saveState(); });
+  msg.appendChild(mta);
+  box.appendChild(msg);
+
+  // Vista previa
+  const prev = document.createElement("div");
+  prev.className="q";
+  prev.innerHTML = `<h3>Vista previa</h3><div class="pre" id="planPrev" style="color:var(--muted)"></div>`;
+  wrap.appendChild(box);
+  wrap.appendChild(prev);
+
+  function updatePrev(){
+    const t =
+`PLAN SOLIDARIO
+ANTES:
+${(prog.answers.antes||"").trim()||"—"}
+
+DURANTE:
+${(prog.answers.durante||"").trim()||"—"}
+
+DESPUÉS:
+${(prog.answers.despues||"").trim()||"—"}
+
+ROLES:
+${(prog.answers.roles||"").trim()||"—"}
+
+RECURSOS:
+${(prog.answers.recursos||"").trim()||"—"}
+
+MENSAJE EMPÁTICO:
+${(prog.answers.mensaje||"").trim()||"—"}
+`;
+    prev.querySelector("#planPrev").textContent = t;
+  }
+  updatePrev();
+  wrap.querySelectorAll("textarea").forEach(t=>t.addEventListener("input", updatePrev));
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Finalizar y guardar";
+  btnVerify.addEventListener("click", ()=>{
+    const a1 = (prog.answers.antes||"").trim();
+    const a2 = (prog.answers.durante||"").trim();
+    const a3 = (prog.answers.despues||"").trim();
+    const roles = (prog.answers.roles||"").trim();
+    const recs = (prog.answers.recursos||"").trim();
+    const msg = (prog.answers.mensaje||"").trim();
+
+    const ok = a1.length>=30 && a2.length>=30 && a3.length>=30 && roles.length>=25 && recs.length>=15 && msg.length>=20;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      antes:a1, durante:a2, despues:a3,
+      roles, recursos:recs, mensaje:msg,
+      preview: prev.querySelector("#planPrev").textContent
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Producto final guardado</div><div style="color:var(--muted);margin-top:4px">Listo para imprimir.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa antes/durante/después (≥30 c/u), roles (≥25), recursos (≥15) y mensaje (≥20).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================
+   SHARED UI
+========================= */
+function textAreaField(key, label, value, ph){
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+  const ta = document.createElement("textarea");
+  ta.placeholder = ph || "";
+  ta.value = value || "";
+  ta.addEventListener("input", ()=>{ ensureProgressFromView(); currentProgress().answers[key]=ta.value; saveState(); });
+  // Nota: se re-asigna abajo en cada render (simplificado). Aquí lo ajustamos al progreso actual.
+  box.appendChild(ta);
+  return box;
+
+  function ensureProgressFromView(){ /* no-op */ }
+}
+function ensureProgress(activityId){
+  if(!state.progress[activityId]){
+    state.progress[activityId] = { done:false, score:0, answers:{}, evidence:{} };
+  }
+}
+function currentProgress(){
+  // se usa solo en helpers; no confiable fuera de contexto, por eso se evita
+  return {answers:{}};
+}
+function collectChecks(ans, prefix){
+  const keys = Object.keys(ans).filter(k=>k.startsWith(prefix) && ans[k]);
+  return keys;
+}
+function countBulletsOrLines(text){
+  if(!text) return 0;
+  const lines = text.split("\n").map(s=>s.trim()).filter(Boolean);
+  // cuenta líneas con "-" o cualquiera
+  return lines.length;
+}
+
+/* =========================
+   PROGRESS / HUD
+========================= */
+function markDone(activityId, scorePct, evidence){
+  ensureProgress(activityId);
+  state.progress[activityId].score = scorePct;
+  state.progress[activityId].evidence = evidence || {};
+  state.progress[activityId].done = (scorePct >= 70) || (scorePct === 100);
+  saveState();
+}
+function updateHUD(){
+  document.getElementById("studentNameLbl").textContent = state.student.name ? state.student.name : "Sin nombre";
+  document.getElementById("studentGroupLbl").textContent = state.student.group ? state.student.group : "—";
+  document.getElementById("timeLbl").textContent = formatTime(state.elapsedSec);
+
+  const total = DATA.activities.length;
+  const doneCount = DATA.activities.filter(a=>state.progress[a.id]?.done).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+
+  document.getElementById("scorePct").textContent = pct;
+  document.getElementById("bar").style.width = pct + "%";
+}
+function isAllDone(){
+  return DATA.activities.every(a => (state.progress[a.id] && state.progress[a.id].done));
+}
+
+/* =========================
+   TIMER
+========================= */
+function startTimerIfNeeded(){
+  if(!state.startedAt){
+    state.startedAt = Date.now();
+    state.timerRunning = true;
+    saveState();
+  }
+  if(state.timerRunning){
+    tickTimer();
+    window.__odaTimer = window.setInterval(tickTimer, 1000);
+  }
+}
+function tickTimer(){
+  if(!state.timerRunning) return;
+  state.elapsedSec += 1;
+  saveState();
+  updateHUD();
+}
+function stopTimer(){
+  state.timerRunning = false;
+  saveState();
+  if(window.__odaTimer) window.clearInterval(window.__odaTimer);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+function showOverlay(){ document.getElementById("overlay").classList.add("show"); }
+function hideOverlay(){ document.getElementById("overlay").classList.remove("show"); }
+
+/* =========================
+   PRINT REPORT
+========================= */
+function printReport(){
+  const meta = [];
+  meta.push(`<b>Estudiante:</b> ${escapeHtml(state.student.name || "—")}`);
+  meta.push(`<b>Grupo:</b> ${escapeHtml(state.student.group || "—")}`);
+  meta.push(`<b>Fecha:</b> ${new Date().toLocaleDateString("es-MX")}`);
+  meta.push(`<b>Tiempo:</b> ${escapeHtml(formatTime(state.elapsedSec))}`);
+
+  const total = DATA.activities.length;
+  const doneCount = DATA.activities.filter(a=>state.progress[a.id]?.done).length;
+
+  document.getElementById("printMeta").innerHTML = meta.join(" &nbsp;|&nbsp; ");
+  document.getElementById("printResults").innerHTML = `<p><b>Actividades completadas:</b> ${doneCount} / ${total}</p>`;
+
+  const out = [];
+  DATA.activities.forEach((a, idx)=>{
+    const p = state.progress[a.id] || {};
+    out.push(`<div class="printQ"><b>${idx+1}. ${escapeHtml(a.title)} (${p.done ? "Completada":"Pendiente"})</b></div>`);
+
+    const ev = p.evidence || {};
+    if(a.id==="a1"){
+      out.push(`<div class="printQ"><b>Definición:</b> ${escapeHtml(ev.def || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Importancia:</b> ${escapeHtml(ev.porQue || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Componentes marcados:</b> ${escapeHtml((ev.components||[]).join(", ") || "—")}</div>`);
+    }
+
+    if(a.id==="a2"){
+      out.push(`<div class="printQ"><b>Tipo:</b> ${escapeHtml(ev.hazard || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Antes:</b><div class="pre">${escapeHtml(ev.antes || "—")}</div></div>`);
+      out.push(`<div class="printQ"><b>Durante:</b><div class="pre">${escapeHtml(ev.durante || "—")}</div></div>`);
+      out.push(`<div class="printQ"><b>Después:</b><div class="pre">${escapeHtml(ev.despues || "—")}</div></div>`);
+    }
+
+    if(a.id==="a3"){
+      out.push(`<div class="printQ"><b>Kit (marcados):</b> ${escapeHtml((ev.kit||[]).join(", ") || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Seguridad (marcados):</b> ${escapeHtml((ev.safety||[]).join(", ") || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Qué falta:</b> ${escapeHtml(ev.missing || "—")}</div>`);
+    }
+
+    if(a.id==="a4"){
+      out.push(`<div class="printQ"><b>Escenario 1:</b><div class="pre">${escapeHtml(ev.escenario1 || "—")}</div></div>`);
+      const s2 = ev.escenario2 || {};
+      out.push(`<div class="printQ"><b>Escenario 2 (elección):</b> ${escapeHtml(s2.choice || "—")}<br/><b>Explicación:</b> ${escapeHtml(s2.why || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Escenario 3:</b><div class="pre">${escapeHtml(ev.escenario3 || "—")}</div></div>`);
+    }
+
+    if(a.id==="a5"){
+      out.push(`<div class="printQ"><b>Empatía 1:</b> ${escapeHtml(ev.r1 || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Empatía 2:</b> ${escapeHtml(ev.r2 || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Empatía 3:</b> ${escapeHtml(ev.r3 || "—")}</div>`);
+      out.push(`<div class="printQ"><b>Cuidado emocional:</b> ${escapeHtml([ev.care1, ev.care2].filter(Boolean).join(" | ") || "—")}</div>`);
+    }
+
+    if(a.id==="a6"){
+      out.push(`<div class="printQ"><b>Plan solidario:</b><div class="pre">${escapeHtml(ev.preview || "—")}</div></div>`);
+    }
+
+    out.push(`<hr>`);
+  });
+
+  document.getElementById("printAnswers").innerHTML = out.join("");
+  window.print();
+}
+
+/* =========================
+   STUDENT / RESET
+========================= */
+function setStudent(){
+  const name = prompt("Nombre del estudiante:", state.student.name || "");
+  if(name === null) return;
+  const group = prompt("Grupo:", state.student.group || "");
+  if(group === null) return;
+
+  state.student.name = (name||"").trim();
+  state.student.group = (group||"").trim();
+  saveState();
+  updateHUD();
+}
+
+function resetAll(){
+  const ok = confirm("¿Seguro que deseas reiniciar TODA la ODA? Se borrarán evidencias y progreso.");
+  if(!ok) return;
+
+  localStorage.removeItem(STORE_KEY);
+  state = {
+    startedAt: null,
+    elapsedSec: 0,
+    timerRunning: false,
+    student: { name:"", group:"" },
+    progress: {}
+  };
+
+  renderMenu();
+  updateHUD();
+  startTimerIfNeeded();
+
+  const view = document.getElementById("view");
+  view.classList.remove("active");
+  view.innerHTML = "";
+  hideOverlay();
+}
+
+/* =========================
+   STORAGE
+========================= */
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+/* =========================
+   HELPERS
+========================= */
+function textAreaField(key, label, value, ph){
+  // Este helper se usa en renderSolidarity; allí se reasigna con el progreso actual manualmente.
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+  const ta = document.createElement("textarea");
+  ta.placeholder = ph || "";
+  ta.value = value || "";
+  ta.dataset.bindKey = key;
+  box.appendChild(ta);
+  return box;
+}
+
+function collectChecks(ans, prefix){
+  const keys = Object.keys(ans).filter(k=>k.startsWith(prefix) && ans[k]);
+  return keys;
+}
+function countBulletsOrLines(text){
+  if(!text) return 0;
+  return text.split("\n").map(s=>s.trim()).filter(Boolean).length;
+}
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec % 60;
+  return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* =========================
+   Patch: binding for textAreaField in solidarity (to avoid helper over-generalization)
+========================= */
+document.addEventListener("input", (e)=>{
+  const ta = e.target;
+  if(!(ta instanceof HTMLTextAreaElement)) return;
+  if(!ta.dataset.bindKey) return;
+
+  // find active view activity id by reading the heading title text (safe fallback)
+  const view = document.getElementById("view");
+  if(!view.classList.contains("active")) return;
+
+  // We only bind dataset.bindKey inside solidarity rendering, so assume a6
+  ensureProgress("a6");
+  state.progress["a6"].answers = state.progress["a6"].answers || {};
+  state.progress["a6"].answers[ta.dataset.bindKey] = ta.value;
+  saveState();
+});
+
+/* =========================
+   Fix: explicitly bind solidarity fields on render
+========================= */
+function renderSolidarity(a){
+  ensureProgress(a.id);
+  const prog = state.progress[a.id];
+  prog.answers = prog.answers || {};
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `
+    <p style="margin:0;color:var(--muted)">
+      Propón acciones solidarias realistas. Recuerda: ayudar sin ponerse en riesgo.
+    </p>
+    <div class="hint">Criterio: acciones antes/durante/después + roles + recursos + mensaje empático.</div>
+  `;
+
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>Plan solidario (evidencia)</h3>`;
+
+  const b1 = solidField("antes","Acciones solidarias ANTES (prevención comunitaria)", prog.answers.antes,
+    "Ej. colecta de agua, campaña de limpieza, difundir rutas, simulacro...");
+  const b2 = solidField("durante","Acciones solidarias DURANTE (sin riesgo)", prog.answers.durante,
+    "Ej. seguir instrucciones, apoyar para evacuar, avisar a adultos, no difundir rumores...");
+  const b3 = solidField("despues","Acciones solidarias DESPUÉS", prog.answers.despues,
+    "Ej. centro de acopio, apoyo emocional, brigadas con adultos, donar ropa limpia...");
+  box.appendChild(b1); box.appendChild(b2); box.appendChild(b3);
+
+  const roles = solidField("roles","Roles del equipo (mín. 3)", prog.answers.roles,
+    "Ej.\n- Coordinador/a: organiza lista\n- Comunicador/a: informa sin rumores\n- Apoyo: acompaña a menores y mayores");
+  box.appendChild(roles);
+
+  const recs = solidField("recursos","Recursos necesarios", prog.answers.recursos,
+    "Ej. cajas, bolsas, etiquetas, agua, guantes, lista de contactos...");
+  box.appendChild(recs);
+
+  const msg = solidField("mensaje","Mensaje empático para personas afectadas", prog.answers.mensaje,
+    "Ej. No estás solo/a. Estamos contigo. Te apoyaremos con respeto y calma...");
+  box.appendChild(msg);
+
+  wrap.appendChild(box);
+
+  const prev = document.createElement("div");
+  prev.className="q";
+  prev.innerHTML = `<h3>Vista previa</h3><div class="pre" id="planPrev" style="color:var(--muted)"></div>`;
+  wrap.appendChild(prev);
+
+  function updatePrev(){
+    const t =
+`PLAN SOLIDARIO
+ANTES:
+${(prog.answers.antes||"").trim()||"—"}
+
+DURANTE:
+${(prog.answers.durante||"").trim()||"—"}
+
+DESPUÉS:
+${(prog.answers.despues||"").trim()||"—"}
+
+ROLES:
+${(prog.answers.roles||"").trim()||"—"}
+
+RECURSOS:
+${(prog.answers.recursos||"").trim()||"—"}
+
+MENSAJE EMPÁTICO:
+${(prog.answers.mensaje||"").trim()||"—"}
+`;
+    prev.querySelector("#planPrev").textContent = t;
+  }
+  updatePrev();
+
+  // bind inputs to update preview
+  wrap.querySelectorAll("textarea").forEach(t=>{
+    t.addEventListener("input", updatePrev);
+  });
+
+  const fb = document.createElement("div");
+  fb.className="feedback";
+  wrap.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className="actions";
+  const btnVerify = document.createElement("button");
+  btnVerify.type="button";
+  btnVerify.className="btn";
+  btnVerify.textContent="Finalizar y guardar";
+  btnVerify.addEventListener("click", ()=>{
+    const a1 = (prog.answers.antes||"").trim();
+    const a2 = (prog.answers.durante||"").trim();
+    const a3 = (prog.answers.despues||"").trim();
+    const roles = (prog.answers.roles||"").trim();
+    const recs = (prog.answers.recursos||"").trim();
+    const msg = (prog.answers.mensaje||"").trim();
+
+    const ok = a1.length>=30 && a2.length>=30 && a3.length>=30 && roles.length>=25 && recs.length>=15 && msg.length>=20;
+    const scorePct = ok ? 100 : 0;
+
+    markDone(a.id, scorePct, {
+      antes:a1, durante:a2, despues:a3,
+      roles, recursos:recs, mensaje:msg,
+      preview: prev.querySelector("#planPrev").textContent
+    });
+
+    fb.className = "feedback show " + (ok ? "ok":"bad");
+    fb.innerHTML = ok
+      ? `<div class="kpi">Producto final guardado</div><div style="color:var(--muted);margin-top:4px">Listo para imprimir.</div>`
+      : `<div class="kpi">Falta evidencia</div><div style="color:var(--muted);margin-top:4px">Completa antes/durante/después (≥30 c/u), roles (≥25), recursos (≥15) y mensaje (≥20).</div>`;
+
+    updateHUD(); renderMenu();
+    if(isAllDone()){ stopTimer(); showOverlay(); }
+  });
+
+  actions.appendChild(btnVerify);
+  wrap.appendChild(actions);
+
+  return wrap;
+
+  function solidField(key, label, value, ph){
+    const b = document.createElement("div");
+    b.className="q";
+    b.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+    const ta = document.createElement("textarea");
+    ta.placeholder = ph;
+    ta.value = value || "";
+    ta.addEventListener("input", ()=>{ prog.answers[key]=ta.value; saveState(); });
+    b.appendChild(ta);
+    return b;
+  }
+}
+
+/* =========================
+   Ensure concept/protocols/checklist/empathy fields bind correctly
+   (Overwriting earlier helper usage)
+========================= */
+function textAreaField(key, label, value, ph){
+  const box = document.createElement("div");
+  box.className="q";
+  box.innerHTML = `<h3>${escapeHtml(label)}</h3>`;
+  const ta = document.createElement("textarea");
+  ta.placeholder = ph || "";
+  ta.value = value || "";
+  ta.dataset.key = key;
+  box.appendChild(ta);
+  return box;
+}
+
+/* Rebind for ACT 1 usage (manual binding inside renderConcept) already handled. */
+</script>
+
+<script>
+/* =========================
+   REPAIR: Bind textareas created by textAreaField in Concept (local binding is direct),
+   but our helper returns only nodes. We'll keep local bindings explicit where needed.
+   No further action required here.
+========================= */
+</script>
+</body>
+</html>

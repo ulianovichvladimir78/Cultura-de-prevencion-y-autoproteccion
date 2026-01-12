@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3.º grado · PDA 2 · Prevención y autoprotección</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --g1:#1b5e20;
+  --g2:#4caf50;
+  --card:rgba(255,255,255,.15);
+  --dark:rgba(0,0,0,.25);
+  --ink:#ffffff;
+  --btn:#aed581;
+  --btn2:#c5e1a5;
+  --ok:rgba(76,175,80,.35);
+  --bad:rgba(244,67,54,.30);
+  --warn:rgba(255,193,7,.28);
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.h-title{font-weight:bold;font-size:1.05rem}
+.h-sub{opacity:.95;font-size:.95rem;margin-top:2px}
+
+.pill{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.pill strong{font-size:.98rem}
+
+main{flex:1;display:flex;justify-content:center;padding:18px}
+.card{
+  width:100%;
+  max-width:1150px;
+  background:var(--card);
+  backdrop-filter:blur(6px);
+  border-radius:22px;
+  box-shadow:0 10px 24px rgba(0,0,0,.42);
+  padding:18px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.title{margin:0;font-size:1.55rem;font-weight:bold}
+.meta{margin:6px 0 0 0;line-height:1.35;opacity:.98}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.btn{
+  background:var(--btn);
+  color:#1b5e20;
+  border:none;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.btn:hover{background:var(--btn2)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{
+  background:rgba(0,0,0,.18);
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 330px 1fr;
+  gap:14px;
+}
+@media (max-width: 980px){
+  .grid{grid-template-columns:1fr}
+}
+
+.nav{
+  background:var(--dark);
+  border-radius:18px;
+  padding:14px;
+}
+.nav h3{margin:0 0 10px 0}
+
+.step{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.15s;
+}
+.step:hover{transform:translateY(-1px);background:rgba(255,255,255,.06)}
+.step.active{background:rgba(255,255,255,.12)}
+.badge{
+  width:28px;height:28px;border-radius:10px;
+  background:rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;
+}
+.step small{opacity:.95;display:block;margin-top:2px;line-height:1.25}
+.step .right{margin-left:auto;opacity:.9}
+
+.panel{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  padding:16px;
+  min-height:460px;
+}
+
+.kicker{font-style:italic;opacity:.95;margin:0 0 6px 0}
+.h2{margin:0 0 12px 0;font-size:1.25rem}
+.note{
+  background:rgba(0,0,0,.18);
+  border-radius:14px;
+  padding:12px;
+  margin:10px 0 14px 0;
+  line-height:1.35;
+}
+.help{font-size:.92rem;opacity:.95;margin-top:8px;line-height:1.35}
+hr{border:none;border-top:1px solid rgba(255,255,255,.16);margin:14px 0}
+
+.field{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:12px;
+}
+label{display:block;margin-bottom:6px;font-weight:bold}
+
+input[type="text"], textarea{
+  width:100%;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  padding:10px 10px;
+  outline:none;
+}
+textarea{min-height:110px;resize:vertical}
+
+/* ====== Lúdicas ====== */
+.board{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+@media(max-width:900px){.board{grid-template-columns:1fr}}
+
+.tray{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:12px;
+}
+.tray h4{margin:0 0 10px 0}
+
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.cardItem{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  padding:10px 10px;
+  cursor:grab;
+  user-select:none;
+  min-width:220px;
+}
+.cardItem:active{cursor:grabbing}
+
+.dropzones{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:10px;
+}
+.zone{
+  border-radius:16px;
+  padding:12px;
+  border:1px dashed rgba(255,255,255,.25);
+  min-height:88px;
+}
+.zoneHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.zoneHeader b{font-size:1.02rem}
+.zoneGreen{background:rgba(76,175,80,.20)}
+.zoneYellow{background:rgba(255,193,7,.18)}
+.zoneRed{background:rgba(244,67,54,.18)}
+.zoneList{display:flex;flex-wrap:wrap;gap:10px}
+
+.iconGrid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+}
+@media(max-width:700px){.iconGrid{grid-template-columns:repeat(2,1fr)}}
+
+.iconTile{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:12px;
+  cursor:pointer;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.iconTile .emo{font-size:1.6rem}
+.iconTile.selected{
+  outline:3px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.12);
+}
+
+.match{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+@media(max-width:820px){.match{grid-template-columns:1fr}}
+
+.mini{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:12px;
+}
+
+.result{
+  border-radius:16px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(0,0,0,.18);
+}
+.scorebig{font-size:2rem;font-weight:bold;margin:6px 0}
+
+/* Overlay completo */
+.overlay{
+  position:fixed;inset:0;
+  display:none;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);
+  z-index:50;
+}
+.overlay .box{
+  width:min(720px, 92vw);
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.overlay h2{margin:0 0 8px 0}
+.overlay p{margin:0;opacity:.95}
+
+/* Marca de agua y firma */
+.brand-left{
+  position:fixed;left:14px;bottom:14px;
+  z-index:5;pointer-events:none;
+}
+.brand-left img{
+  width:95px;height:auto;border-radius:10px;opacity:.35;
+}
+.brand-right{
+  position:fixed;right:14px;bottom:14px;
+  z-index:6;text-align:right;pointer-events:none;
+}
+.brand-right img{width:180px;height:auto;display:block;margin-left:auto;}
+.brand-right .auth{margin-top:4px;font-size:.92rem;}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="h-title">3.º grado · PDA 2</div>
+    <div class="h-sub">Acciones individuales y colectivas · cultura de prevención y autoprotección</div>
+  </div>
+
+  <div class="pill" aria-live="polite">
+    <strong>Tiempo:</strong> <span id="time">00:00</span>
+    <span style="opacity:.6">|</span>
+    <strong>Aciertos:</strong> <span id="scorePct">0%</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="top">
+      <div>
+        <h1 class="title">“Actuamos para prevenir”</h1>
+        <p class="meta"><b>PDA:</b> Participa en acciones individuales y colectivas, en la escuela, barrio, pueblo, comunidad y entidad como parte de una cultura de prevención y autoprotección.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btnInicio">Volver al inicio</button>
+        <button class="btn btn-ghost" id="btnReiniciar">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <aside class="nav" aria-label="Menú de actividades">
+        <h3>Actividades (PDA 2)</h3>
+
+        <div class="step active" data-step="1" tabindex="0" role="button" aria-label="Actividad 1: Semáforo de acciones">
+          <div class="badge">1</div>
+          <div>
+            <b>Semáforo de acciones</b>
+            <small>Arrastra acciones al color correcto.</small>
+          </div>
+          <div class="right" id="mark1">○</div>
+        </div>
+
+        <div class="step" data-step="2" tabindex="0" role="button" aria-label="Actividad 2: Elijo con iconos">
+          <div class="badge">2</div>
+          <div>
+            <b>Elijo con iconos</b>
+            <small>Selecciona lo que sí ayuda a prevenir.</small>
+          </div>
+          <div class="right" id="mark2">○</div>
+        </div>
+
+        <div class="step" data-step="3" tabindex="0" role="button" aria-label="Actividad 3: Brigada escolar">
+          <div class="badge">3</div>
+          <div>
+            <b>Brigada escolar</b>
+            <small>Relaciona roles con tareas.</small>
+          </div>
+          <div class="right" id="mark3">○</div>
+        </div>
+
+        <div class="step" data-step="4" tabindex="0" role="button" aria-label="Actividad 4: Compromiso de prevención">
+          <div class="badge">4</div>
+          <div>
+            <b>Compromiso de prevención</b>
+            <small>Elige 2 acciones y escribe tu compromiso.</small>
+          </div>
+          <div class="right" id="mark4">○</div>
+        </div>
+
+        <hr />
+
+        <button class="btn" id="btnResultados" style="width:100%">Ver resultados</button>
+
+        <p class="help">
+          Nota: Si presionas “Dame la respuesta”, se desactiva “Verifico mi respuesta” hasta reiniciar esa actividad.
+        </p>
+      </aside>
+
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="box">
+    <h2>¡Completaste la ODA!</h2>
+    <p>Revisa tus resultados y vuelve al inicio cuando estés listo.</p>
+  </div>
+</div>
+
+<!-- Marca de agua y firma (offline: usa tu carpeta imagenes) -->
+<div class="brand-left"><img src="imagenes/escudo.jpg" alt="Escudo institucional" /></div>
+<div class="brand-right">
+  <img src="imagenes/firma.png" alt="Firma" />
+  <div class="auth">Autor: El Ruso</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  
+  // ===== Aleatoriedad (anti-memoria) =====
+  function getOrder(key, n){
+    state.data.__shuffles = state.data.__shuffles || {};
+    const cur = state.data.__shuffles[key];
+    if(!cur || cur.length !== n){
+      const arr = Array.from({length:n}, (_,i)=>i);
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.data.__shuffles[key] = arr;
+    }
+    return state.data.__shuffles[key];
+  }
+  function clearOrder(key){
+    state.data.__shuffles = state.data.__shuffles || {};
+    delete state.data.__shuffles[key];
+  }
+// ===== Estado =====
+  const state = {
+    startedAt: Date.now(),
+    timerId: null,
+    step: 1,
+    points: {1:0,2:0,3:0,4:0},
+    lockedVerify: {1:false,2:false,3:false,4:false},
+    done: {1:false,2:false,3:false,4:false},
+    data: {
+      act1: { placements:{} },        // id -> zone
+      act2: { selected:[] },          // keys
+      act3: { match:{} },             // role -> task
+      act4: { pick:[], text:"" }
+    }
+  };
+
+  const KEY = "ODA_prevencion_pda2_3ro_v1";
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+  // ===== Persistencia offline =====
+  function getElapsedSeconds(){
+    return Math.max(0, Math.floor((Date.now() - state.startedAt)/1000));
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        startedAt: state.startedAt,
+        step: state.step,
+        points: state.points,
+        lockedVerify: state.lockedVerify,
+        done: state.done,
+        data: state.data,
+        elapsed: getElapsedSeconds()
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      if(!obj) return;
+      state.startedAt = Date.now() - (obj.elapsed||0)*1000;
+      state.step = obj.step || 1;
+      state.points = obj.points || state.points;
+      state.lockedVerify = obj.lockedVerify || state.lockedVerify;
+      state.done = obj.done || state.done;
+      state.data = obj.data || state.data;
+    
+      state.data.__shuffles = state.data.__shuffles || {};
+}catch(e){}
+  }
+  function clearAll(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  }
+
+  // ===== Reloj =====
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function renderTime(){
+    const s = getElapsedSeconds();
+    const mm = Math.floor(s/60), ss = s%60;
+    $("#time").textContent = pad(mm)+":"+pad(ss);
+  }
+  function startTimer(){
+    if(state.timerId) return;
+    state.timerId = setInterval(()=>{
+      renderTime();
+      if(isAllDone()) stopTimer();
+      save();
+    },1000);
+  }
+  function stopTimer(){
+    if(state.timerId){
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  // ===== Score =====
+  function totalPoints(){ return state.points[1]+state.points[2]+state.points[3]+state.points[4]; }
+  function renderScore(){
+    const pct = Math.round((totalPoints()/4)*100);
+    $("#scorePct").textContent = pct + "%";
+  }
+  function markDoneUI(){
+    for(let i=1;i<=4;i++) $("#mark"+i).textContent = state.done[i] ? "●" : "○";
+  }
+  function isAllDone(){ return state.done[1] && state.done[2] && state.done[3] && state.done[4]; }
+  function maybeComplete(){
+    if(isAllDone()){
+      const ov = $("#overlay");
+      ov.style.display = "flex";
+      stopTimer();
+      setTimeout(()=>{ ov.style.display = "none"; }, 5000);
+    }
+  }
+
+  // ===== Navegación =====
+  function setActiveStep(n){
+    state.step = n;
+    $$(".step").forEach(el => el.classList.toggle("active", Number(el.dataset.step)===n));
+    renderPanel();
+    save();
+  }
+  $$(".step").forEach(el=>{
+    el.addEventListener("click", ()=> setActiveStep(Number(el.dataset.step)));
+    el.addEventListener("keydown", (e)=>{
+      if(e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        setActiveStep(Number(el.dataset.step));
+      }
+    });
+  });
+
+  $("#btnInicio").addEventListener("click", ()=>{ window.location.href="index.html"; });
+  $("#btnReiniciar").addEventListener("click", ()=>{
+    if(confirm("¿Seguro que quieres reiniciar TODAS las actividades de este PDA?")){
+      clearAll();
+      window.location.reload();
+    }
+  });
+  $("#btnResultados").addEventListener("click", ()=>{
+    state.step = 5;
+    $$(".step").forEach(el=>el.classList.remove("active"));
+    renderPanel(true);
+    save();
+  });
+
+  // ============================================================
+  // ACTIVIDAD 1 — SEMÁFORO (Drag & Drop)
+  // ============================================================
+  const act1Items = [
+    {id:"a1", text:"Caminar en fila y sin empujar en el simulacro", correct:"verde"},
+    {id:"a2", text:"Gritar y correr durante una evacuación", correct:"rojo"},
+    {id:"a3", text:"Escuchar indicaciones del maestro/a", correct:"verde"},
+    {id:"a4", text:"Compartir rumores para asustar a otros", correct:"rojo"},
+    {id:"a5", text:"Mantener la calma y ayudar a un compañero", correct:"verde"},
+    {id:"a6", text:"Revisar que la mochila de emergencia tenga agua", correct:"amarillo"},
+    {id:"a7", text:"Jugar con cerillos o encendedores", correct:"rojo"},
+    {id:"a8", text:"Practicar una ruta de salida con tu familia", correct:"amarillo"},
+  ];
+
+  function panelAct1(){
+    const locked = state.lockedVerify[1];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 1</p>
+      <h2 class="h2">Semáforo de acciones</h2>
+      <div class="note">
+        Arrastra cada acción al color correcto:
+        <b>Verde</b> (sí ayuda), <b>Amarillo</b> (con cuidado / preparación) y <b>Rojo</b> (no ayuda o es peligroso).
+      </div>
+
+      <div class="board">
+        <div class="tray">
+          <h4>Acciones para clasificar</h4>
+          <div class="cards" id="cards"></div>
+          <div class="help">Tip: Si no puedes arrastrar, también puedes tocar una tarjeta y luego tocar un color.</div>
+        </div>
+
+        <div class="tray">
+          <h4>Semáforo</h4>
+          <div class="dropzones">
+            <div class="zone zoneGreen" data-zone="verde">
+              <div class="zoneHeader"><b>🟢 Verde</b><span>Acciones seguras</span></div>
+              <div class="zoneList" id="zVerde"></div>
+            </div>
+
+            <div class="zone zoneYellow" data-zone="amarillo">
+              <div class="zoneHeader"><b>🟡 Amarillo</b><span>Preparación / cuidado</span></div>
+              <div class="zoneList" id="zAmarillo"></div>
+            </div>
+
+            <div class="zone zoneRed" data-zone="rojo">
+              <div class="zoneHeader"><b>🔴 Rojo</b><span>Acciones peligrosas</span></div>
+              <div class="zoneList" id="zRojo"></div>
+            </div>
+          </div>
+
+          <div class="actions" style="justify-content:flex-start;margin-top:12px">
+            <button class="btn" id="v1" ${locked?"disabled":""}>Verifico mi respuesta</button>
+            <button class="btn btn-ghost" id="a1">Dame la respuesta</button>
+            <button class="btn btn-ghost" id="r1">Reiniciar actividad</button>
+          </div>
+          <div id="fb1" class="help"></div>
+        </div>
+      </div>
+    `;
+
+    // Render tarjetas (en bandeja y en zonas según guardado)
+    const cardsWrap = $("#cards");
+    const zV = $("#zVerde"), zA = $("#zAmarillo"), zR = $("#zRojo");
+
+    function makeCard(item){
+      const div = document.createElement("div");
+      div.className = "cardItem";
+      div.textContent = item.text;
+      div.draggable = true;
+      div.dataset.id = item.id;
+
+      div.addEventListener("dragstart", (e)=>{
+        e.dataTransfer.setData("text/plain", item.id);
+      });
+
+      // modo alterno (tap)
+      div.addEventListener("click", ()=>{
+        // marca selección visual simple
+        $$(".cardItem").forEach(x=>x.style.outline="none");
+        div.style.outline="3px solid rgba(255,255,255,.55)";
+        state.data.act1._selected = item.id;
+        save();
+      });
+
+      return div;
+    }
+
+    function placeCard(id, zone){
+      state.data.act1.placements[id] = zone;
+      save();
+      renderAll();
+    }
+
+    function enableDrops(zoneEl){
+      zoneEl.addEventListener("dragover", (e)=>{ e.preventDefault(); });
+      zoneEl.addEventListener("drop", (e)=>{
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain");
+        if(id) placeCard(id, zoneEl.dataset.zone);
+      });
+      // tap to place
+      zoneEl.addEventListener("click", ()=>{
+        const id = state.data.act1._selected;
+        if(id) placeCard(id, zoneEl.dataset.zone);
+      });
+    }
+
+    $$(".zone").forEach(enableDrops);
+
+    function renderAll(){
+      cardsWrap.innerHTML = "";
+      zV.innerHTML = ""; zA.innerHTML = ""; zR.innerHTML = "";
+
+      getOrder('pda2_act1', act1Items.length).forEach(idx=>{ const it = act1Items[idx];
+        const zone = state.data.act1.placements[it.id];
+        const card = makeCard(it);
+
+        if(zone==="verde") zV.appendChild(card);
+        else if(zone==="amarillo") zA.appendChild(card);
+        else if(zone==="rojo") zR.appendChild(card);
+        else cardsWrap.appendChild(card);
+      });
+    }
+
+    renderAll();
+
+    $("#v1").addEventListener("click", ()=>{
+      // correcto si todas las tarjetas están en su zona correcta
+      let correct = 0;
+      getOrder('pda2_act1', act1Items.length).forEach(idx=>{ const it = act1Items[idx];
+        if(state.data.act1.placements[it.id] === it.correct) correct++;
+      });
+      const ok = (correct === act1Items.length);
+
+      state.points[1] = ok ? 1 : 0;
+      state.done[1] = ok;
+
+      $("#fb1").textContent = ok
+        ? "Excelente: clasificaste correctamente todas las acciones."
+        : `Te faltaron ${act1Items.length - correct}. Revisa el semáforo y vuelve a intentar.`;
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a1").addEventListener("click", ()=>{
+      getOrder('pda2_act1', act1Items.length).forEach(idx=>{ const it = act1Items[idx]; state.data.act1.placements[it.id] = it.correct; });
+      state.lockedVerify[1] = true;
+      $("#v1").disabled = true;
+      $("#fb1").textContent = "Respuestas mostradas. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+      renderAll();
+    });
+
+    $("#r1").addEventListener("click", ()=>{
+      state.lockedVerify[1] = false;
+      state.points[1] = 0;
+      state.done[1] = false;
+      state.data.act1 = { placements:{} };
+      clearOrder('pda2_act1');
+      renderScore(); markDoneUI(); save();
+      setActiveStep(1);
+    });
+  }
+
+  // ============================================================
+  // ACTIVIDAD 2 — ICONOS (Selección)
+  // ============================================================
+  const act2Icons = [
+    {key:"Botella de agua", emo:"💧", good:true, why:"Para hidratarse si es necesario."},
+    {key:"Silbato", emo:"📣", good:true, why:"Sirve para pedir ayuda."},
+    {key:"Linterna", emo:"🔦", good:true, why:"Ayuda si se va la luz."},
+    {key:"Cerillos", emo:"🔥", good:false, why:"Puede provocar incendio."},
+    {key:"Botiquín", emo:"🩹", good:true, why:"Para primeros auxilios."},
+    {key:"Casco/bici", emo:"⛑️", good:true, why:"Protección en algunos casos."},
+    {key:"Vidrio suelto", emo:"🧪", good:false, why:"Puede cortar y causar accidentes."},
+    {key:"Lista de teléfonos", emo:"📞", good:true, why:"Contactos importantes."},
+  ];
+
+  function panelAct2(){
+    const locked = state.lockedVerify[2];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 2</p>
+      <h2 class="h2">Elijo con iconos</h2>
+      <div class="note">
+        Selecciona solo los iconos que <b>sí ayudan</b> a la prevención y autoprotección.
+      </div>
+
+      <div class="iconGrid" id="iconGrid"></div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="v2" ${locked?"disabled":""}>Verifico mi respuesta</button>
+        <button class="btn btn-ghost" id="a2">Dame la respuesta</button>
+        <button class="btn btn-ghost" id="r2">Reiniciar actividad</button>
+      </div>
+
+      <div id="fb2" class="help"></div>
+    `;
+
+    const wrap = $("#iconGrid");
+    wrap.innerHTML = "";
+
+    function toggle(key){
+      const set = new Set(state.data.act2.selected || []);
+      if(set.has(key)) set.delete(key); else set.add(key);
+      state.data.act2.selected = Array.from(set);
+      save();
+      render();
+    }
+
+    function render(){
+      wrap.innerHTML = "";
+      getOrder('pda2_act2', act2Icons.length).forEach(idx=>{ const it = act2Icons[idx];
+        const tile = document.createElement("div");
+        tile.className = "iconTile";
+        const isSel = (state.data.act2.selected || []).includes(it.key);
+        if(isSel) tile.classList.add("selected");
+        tile.innerHTML = `
+          <div class="emo">${it.emo}</div>
+          <div>
+            <b>${it.key}</b>
+            <div class="help" style="margin:4px 0 0 0">${it.why}</div>
+          </div>
+        `;
+        tile.addEventListener("click", ()=> toggle(it.key));
+        wrap.appendChild(tile);
+      });
+    }
+
+    render();
+
+    $("#v2").addEventListener("click", ()=>{
+      const sel = new Set(state.data.act2.selected || []);
+      let correct = 0;
+      let totalGood = act2Icons.filter(x=>x.good).length;
+
+      // debe seleccionar TODOS los buenos y NINGÚN malo
+      const pickedGood = act2Icons.filter(x=>x.good && sel.has(x.key)).length;
+      const pickedBad  = act2Icons.filter(x=>!x.good && sel.has(x.key)).length;
+
+      const ok = (pickedGood === totalGood && pickedBad === 0);
+
+      state.points[2] = ok ? 1 : 0;
+      state.done[2] = ok;
+
+      if(ok){
+        $("#fb2").textContent = "Correcto: seleccionaste solo los elementos que ayudan a la prevención.";
+      }else{
+        $("#fb2").textContent = "Revisa: selecciona todos los que ayudan y evita los que son peligrosos (como fuego/vidrio).";
+      }
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a2").addEventListener("click", ()=>{
+      state.data.act2.selected = act2Icons.filter(x=>x.good).map(x=>x.key);
+      state.lockedVerify[2] = true;
+      $("#v2").disabled = true;
+      $("#fb2").textContent = "Respuestas mostradas. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+      render();
+    });
+
+    $("#r2").addEventListener("click", ()=>{
+      state.lockedVerify[2] = false;
+      state.points[2] = 0;
+      state.done[2] = false;
+      state.data.act2 = { selected:[] };
+      clearOrder('pda2_act2');
+      renderScore(); markDoneUI(); save();
+      setActiveStep(2);
+    });
+  }
+
+  // ============================================================
+  // ACTIVIDAD 3 — BRIGADA ESCOLAR (Matching)
+  // ============================================================
+  const roles = [
+    {role:"Guía de salida", correct:"Encabezar la fila y seguir la ruta segura"},
+    {role:"Apoyo", correct:"Ayudar a quien lo necesite sin empujar"},
+    {role:"Comunicación", correct:"Avisar a adultos y mantener calma"},
+    {role:"Cuidado del aula", correct:"Revisar rápido que nadie se quede atrás"}
+  ];
+  const tasks = roles.map(r=>r.correct);
+
+  function panelAct3(){
+    const locked = state.lockedVerify[3];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 3</p>
+      <h2 class="h2">Brigada escolar</h2>
+      <div class="note">
+        Relaciona cada <b>rol</b> con la <b>tarea</b> que le corresponde en un simulacro.
+      </div>
+
+      <div class="match" id="match"></div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="v3" ${locked?"disabled":""}>Verifico mi respuesta</button>
+        <button class="btn btn-ghost" id="a3">Dame la respuesta</button>
+        <button class="btn btn-ghost" id="r3">Reiniciar actividad</button>
+      </div>
+
+      <div id="fb3" class="help"></div>
+    `;
+
+    const wrap = $("#match");
+    const taskOrder = getOrder('pda2_act3_tasks', tasks.length);
+    const tasksShuffled = taskOrder.map(i=>tasks[i]);
+
+    wrap.innerHTML = "";
+
+    roles.forEach(item=>{
+      const box = document.createElement("div");
+      box.className = "mini";
+      box.innerHTML = `
+        <b>${item.role}</b>
+        <div class="help" style="margin:6px 0 0 0">Elige su tarea:</div>
+        <select data-role="${item.role}" style="width:100%;margin-top:8px;border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10);color:#fff;outline:none">
+          <option value="">Selecciona…</option>
+          ${tasksShuffled.map(t=>`<option value="${t}">${t}</option>`).join("")}
+        </select>
+      `;
+      wrap.appendChild(box);
+    });
+
+    // Fix option readability in Firefox/Windows
+    const styleFix = document.createElement("style");
+    styleFix.textContent = `
+      select option{ color:#000 !important; background:#fff !important; }
+    `;
+    document.head.appendChild(styleFix);
+
+    $$("select[data-role]").forEach(sel=>{
+      const role = sel.getAttribute("data-role");
+      sel.value = state.data.act3.match[role] || "";
+      sel.addEventListener("change", ()=>{
+        state.data.act3.match[role] = sel.value;
+        save();
+      });
+    });
+
+    $("#v3").addEventListener("click", ()=>{
+      let correct = 0;
+      roles.forEach(r=>{
+        if((state.data.act3.match[r.role] || "").trim() === r.correct) correct++;
+      });
+      const ok = (correct === roles.length);
+
+      state.points[3] = ok ? 1 : 0;
+      state.done[3] = ok;
+
+      $("#fb3").textContent = ok
+        ? "Excelente: todos los roles están bien asignados."
+        : `Te faltaron ${roles.length - correct}. Revisa las tareas y vuelve a intentar.`;
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a3").addEventListener("click", ()=>{
+      roles.forEach(r=>{ state.data.act3.match[r.role] = r.correct; });
+      state.lockedVerify[3] = true;
+      $("#v3").disabled = true;
+      $("#fb3").textContent = "Respuestas mostradas. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+      panelAct3();
+    });
+
+    $("#r3").addEventListener("click", ()=>{
+      state.lockedVerify[3] = false;
+      state.points[3] = 0;
+      state.done[3] = false;
+      state.data.act3 = { match:{} };
+      clearOrder('pda2_act3_tasks');
+      renderScore(); markDoneUI(); save();
+      setActiveStep(3);
+    });
+  }
+
+  // ============================================================
+  // ACTIVIDAD 4 — COMPROMISO (Selección + texto)
+  // ============================================================
+  const commitments = [
+    "Mantener la calma en simulacros",
+    "Respetar rutas de salida",
+    "No empujar ni correr",
+    "Revisar mochila de emergencia (con familia)",
+    "Aprender números de emergencia",
+    "Ayudar con respeto a quien lo necesite"
+  ];
+
+  function panelAct4(){
+    const locked = state.lockedVerify[4];
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Actividad 4</p>
+      <h2 class="h2">Compromiso de prevención</h2>
+      <div class="note">
+        Elige <b>2 acciones</b> y escribe un compromiso breve (2–3 renglones).
+      </div>
+
+      <div class="match">
+        <div class="mini">
+          <b>Elijo 2 acciones</b>
+          <div class="help">Marca exactamente 2.</div>
+          <div id="checks" style="margin-top:10px"></div>
+        </div>
+
+        <div class="mini">
+          <b>Mi compromiso</b>
+          <div class="help">Escribe con tus palabras.</div>
+          <textarea id="txt" placeholder="Me comprometo a..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="v4" ${locked?"disabled":""}>Verifico mi respuesta</button>
+        <button class="btn btn-ghost" id="a4">Dame la respuesta</button>
+        <button class="btn btn-ghost" id="r4">Reiniciar actividad</button>
+      </div>
+
+      <div id="fb4" class="help"></div>
+    `;
+
+    const wrap = $("#checks");
+    wrap.innerHTML = "";
+    getOrder('pda2_act4', commitments.length).forEach((i)=>{ const txt = commitments[i]; const idx = i;
+      const id = "c"+idx;
+      const row = document.createElement("div");
+      row.style.margin = "8px 0";
+      row.innerHTML = `
+        <label style="font-weight:normal;display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+          <input type="checkbox" id="${id}">
+          <span>${txt}</span>
+        </label>
+      `;
+      wrap.appendChild(row);
+      const cb = $("#"+id);
+      cb.checked = (state.data.act4.pick || []).includes(txt);
+      cb.addEventListener("change", ()=>{
+        const set = new Set(state.data.act4.pick || []);
+        if(cb.checked) set.add(txt); else set.delete(txt);
+        state.data.act4.pick = Array.from(set);
+        save();
+      });
+    });
+
+    $("#txt").value = state.data.act4.text || "";
+    $("#txt").addEventListener("input", ()=>{
+      state.data.act4.text = $("#txt").value;
+      save();
+    });
+
+    $("#v4").addEventListener("click", ()=>{
+      const chosen = (state.data.act4.pick || []).length;
+      const msgOk = ($("#txt").value.trim().length >= 20);
+      const ok = (chosen === 2 && msgOk);
+
+      state.points[4] = ok ? 1 : 0;
+      state.done[4] = ok;
+
+      $("#fb4").textContent = ok
+        ? "Muy bien: elegiste 2 acciones y redactaste tu compromiso."
+        : "Falta algo: marca exactamente 2 acciones y escribe un compromiso más completo (mínimo 20 caracteres).";
+
+      renderScore(); markDoneUI(); save(); maybeComplete();
+    });
+
+    $("#a4").addEventListener("click", ()=>{
+      state.data.act4.pick = ["Mantener la calma en simulacros","No empujar ni correr"];
+      state.data.act4.text = "Me comprometo a mantener la calma y a no empujar ni correr. Así cuidamos a todos en la escuela y seguimos las indicaciones.";
+      state.lockedVerify[4] = true;
+      $("#v4").disabled = true;
+      $("#fb4").textContent = "Ejemplo mostrado. Para verificar, reinicia la actividad y contesta sin ayuda.";
+      save();
+      panelAct4();
+    });
+
+    $("#r4").addEventListener("click", ()=>{
+      state.lockedVerify[4] = false;
+      state.points[4] = 0;
+      state.done[4] = false;
+      state.data.act4 = { pick:[], text:"" };
+      clearOrder('pda2_act4');
+      renderScore(); markDoneUI(); save();
+      setActiveStep(4);
+    });
+  }
+
+  // ============================================================
+  // RESULTADOS
+  // ============================================================
+  function panelResults(){
+    const pct = Math.round((totalPoints()/4)*100);
+    const s = getElapsedSeconds();
+    const mm = Math.floor(s/60), ss = s%60;
+
+    $("#panel").innerHTML = `
+      <p class="kicker">Resultados</p>
+      <h2 class="h2">Tu avance en el PDA 2</h2>
+      <div class="result">
+        <div><b>Tiempo total:</b> ${pad(mm)}:${pad(ss)}</div>
+        <div class="scorebig">${pct}%</div>
+        <div><b>Actividades completas:</b> ${Object.values(state.done).filter(Boolean).length} / 4</div>
+      </div>
+
+      <div class="note" style="margin-top:12px">
+        Si alguna actividad quedó pendiente, regresa y completa lo que falta.
+      </div>
+
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn" id="go1">Ir a Actividad 1</button>
+        <button class="btn" id="go2">Ir a Actividad 2</button>
+        <button class="btn" id="go3">Ir a Actividad 3</button>
+        <button class="btn" id="go4">Ir a Actividad 4</button>
+      </div>
+    `;
+
+    $("#go1").addEventListener("click", ()=> setActiveStep(1));
+    $("#go2").addEventListener("click", ()=> setActiveStep(2));
+    $("#go3").addEventListener("click", ()=> setActiveStep(3));
+    $("#go4").addEventListener("click", ()=> setActiveStep(4));
+  }
+
+  // ===== Render =====
+  function renderPanel(forceResults=false){
+    renderScore();
+    markDoneUI();
+
+    if(forceResults || state.step===5){ panelResults(); return; }
+
+    if(state.step===1) panelAct1();
+    else if(state.step===2) panelAct2();
+    else if(state.step===3) panelAct3();
+    else if(state.step===4) panelAct4();
+    else panelAct1();
+  }
+
+  // ===== Init =====
+  load();
+  startTimer();
+  renderTime();
+  renderScore();
+  markDoneUI();
+  setActiveStep(state.step || 1);
+
+})();
+</script>
+</body>
+</html>
